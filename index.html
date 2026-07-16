@@ -15,7 +15,6 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <style>
   :root{
     --bg1:#fef6f0;
@@ -526,6 +525,37 @@
   .ratio-pill.amber{ background:rgba(255,159,67,0.16); color:#b5590a; }
   .ratio-pill.red{ background:rgba(255,90,82,0.14); color:#c0392b; }
 
+  /* ---------- Life clock ---------- */
+  .life-clock-card{ text-align:center; }
+  .life-clock-time{ font-size:3.2rem; font-weight:800; letter-spacing:-0.03em; margin:6px 0 2px;
+    background:linear-gradient(120deg, var(--pink), var(--orange)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .life-clock-line{ font-size:0.9rem; color:var(--muted); font-weight:600; margin-bottom:18px; }
+  .life-clock-track{ height:12px; border-radius:8px; background:var(--border); overflow:hidden; }
+  .life-clock-fill{ height:100%; border-radius:8px; background:linear-gradient(90deg, var(--pink), var(--orange)); }
+  .life-clock-marks{ display:flex; justify-content:space-between; margin-top:8px; font-size:0.62rem; color:var(--muted2); font-weight:700; text-transform:uppercase; line-height:1.4; text-align:center; }
+  .life-clock-marks span:first-child{ text-align:left; }
+  .life-clock-marks span:last-child{ text-align:right; }
+
+  /* ---------- Live numbers ---------- */
+  .live-num-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  @media (max-width:600px){ .live-num-grid{ grid-template-columns:1fr; } }
+  .live-num-item{ background:var(--panel2); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px 10px; text-align:center; }
+  .live-num{ font-size:1.35rem; font-weight:800; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
+  .live-lbl{ font-size:0.68rem; font-weight:800; letter-spacing:0.8px; text-transform:uppercase; color:var(--muted); margin-top:4px; }
+  .live-note{ margin-top:14px; font-size:0.8rem; color:var(--muted); font-weight:600; text-align:center; }
+
+  /* ---------- Kid weekend dots ---------- */
+  .kid-dots-label{ font-size:0.68rem; font-weight:800; letter-spacing:0.8px; text-transform:uppercase; color:var(--muted); margin-top:14px; }
+  .kid-dots{ display:flex; flex-wrap:wrap; gap:3px; margin-top:8px; }
+  .kid-dot{ width:6px; height:6px; border-radius:50%; }
+
+  /* ---------- Big events grid ---------- */
+  .events-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  @media (max-width:600px){ .events-grid{ grid-template-columns:repeat(2,1fr); } }
+  .event-item{ background:var(--panel2); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px 10px; text-align:center; }
+  .event-num{ font-size:1.6rem; font-weight:800; letter-spacing:-0.02em; }
+  .event-lbl{ font-size:0.7rem; font-weight:700; color:var(--muted); margin-top:4px; }
+
   /* ---------- Life in weeks (hero) ---------- */
   .lw-hero{ overflow:hidden; }
   .lw-sub{ font-size:0.82rem; color:var(--muted); margin:-6px 0 16px; }
@@ -684,39 +714,25 @@
     </div>
 
     <div class="tile-grid">
-      <div class="tile t1" onclick="showView('view-tracker')">
+      <div class="tile t4" onclick="showView('view-lifetime')">
         <span class="arrow">→</span>
-        <div class="tile-icon">🌤️</div>
-        <h3>Perspective Tracker</h3>
-        <p>Catch the pattern before it catches you. Log triggers and gratitude moments, track streaks.</p>
+        <div class="tile-icon">⏳</div>
+        <h3>Lifetime Perspective</h3>
+        <p>The numbers that actually matter — time left, not time spent. Built for a data guy.</p>
       </div>
 
       <div class="tile t2" onclick="showView('view-calc')">
         <span class="arrow">→</span>
         <div class="tile-icon">📈</div>
         <h3>Compound Calculator</h3>
-        <p>Your live compounding &amp; timeline planner, right here — Simple, Timeline, and Goal modes.</p>
-      </div>
-
-      <div class="tile t3" onclick="showView('view-checklist')">
-        <span class="arrow">→</span>
-        <div class="tile-icon">✅</div>
-        <h3>Daily / Weekly Checklist</h3>
-        <p>Small daily habits and weekly reviews that keep the plan honest.</p>
-      </div>
-
-      <div class="tile t4" onclick="showView('view-lifetime')">
-        <span class="arrow">→</span>
-        <div class="tile-icon">⏳</div>
-        <h3>Lifetime Perspective</h3>
-        <p>The numbers that actually matter — time left, not time spent.</p>
+        <p>The road to the 911 — compounding, timelines, and the freedom number.</p>
       </div>
 
       <div class="tile t5" onclick="showView('view-vacations')">
         <span class="arrow">→</span>
         <div class="tile-icon">🌴</div>
         <h3>Vacations & Experiences</h3>
-        <p>Every trip — dates, photos, videos, and the story behind it.</p>
+        <p>Every trip — dates, photos, and the story behind it.</p>
       </div>
 
       <div class="tile t6" onclick="showView('view-f1')">
@@ -724,6 +740,18 @@
         <div class="tile-icon">🏁</div>
         <h3>F1 Races to Visit</h3>
         <p>The lifetime bucket list — 24 circuits, mark them off as you go.</p>
+      </div>
+    </div>
+    <div class="free-present-anchor">
+      <div class="fp-words">
+        <div class="fp-word">
+          <div class="fp-word-text">Free</div>
+          <div class="fp-word-sub">From obligation, not from work</div>
+        </div>
+        <div class="fp-word">
+          <div class="fp-word-text">Present</div>
+          <div class="fp-word-sub">With Jawad and Kathem now</div>
+        </div>
       </div>
     </div>
     <div class="last-synced-line" id="lastSyncedLine"></div>
@@ -734,6 +762,28 @@
     <div class="subnav">
       <button class="back-btn" onclick="showView('view-home')">← Home</button>
       <span class="subnav-title">⏳ Lifetime Perspective</span>
+    </div>
+
+    <!-- A0. The life clock -->
+    <div class="card life-clock-card">
+      <h2>🕐 If Your 82 Years Were One Day</h2>
+      <div class="life-clock-time" id="lifeClockTime">—</div>
+      <div class="life-clock-line" id="lifeClockLine">—</div>
+      <div class="life-clock-track"><div class="life-clock-fill" id="lifeClockFill" style="width:0%;"></div></div>
+      <div class="life-clock-marks">
+        <span>12 AM<br>born</span><span>6 AM<br>age 20</span><span>12 PM<br>age 41</span><span>6 PM<br>age 61</span><span>12 AM<br>age 82</span>
+      </div>
+    </div>
+
+    <!-- A1. Live numbers -->
+    <div class="card">
+      <h2>🔢 Right Now, Live</h2>
+      <div class="live-num-grid">
+        <div class="live-num-item"><div class="live-num" id="liveDays">—</div><div class="live-lbl">Days lived</div></div>
+        <div class="live-num-item"><div class="live-num" id="liveHeartbeats">—</div><div class="live-lbl">Heartbeats (est.)</div></div>
+        <div class="live-num-item"><div class="live-num" id="liveSecondsLeft">—</div><div class="live-lbl">Seconds remaining</div></div>
+      </div>
+      <div class="live-note">The last number goes down every second you watch it. That's the point.</div>
     </div>
 
     <!-- A. Life in weeks -->
@@ -761,6 +811,8 @@
           <div class="kid-card-pct" id="kidJawadPct">—</div>
           <div class="kid-card-line" id="kidJawadMagic">—</div>
           <div class="kid-card-tail" id="kidJawadTail">—</div>
+          <div class="kid-dots-label" id="kidJawadDotsLabel">—</div>
+          <div class="kid-dots" id="kidJawadDots"></div>
         </div>
         <div class="kid-card">
           <div class="kid-card-name">👦 Kathem</div>
@@ -769,8 +821,24 @@
           <div class="kid-card-pct" id="kidKathemPct">—</div>
           <div class="kid-card-line" id="kidKathemMagic">—</div>
           <div class="kid-card-tail" id="kidKathemTail">—</div>
+          <div class="kid-dots-label" id="kidKathemDotsLabel">—</div>
+          <div class="kid-dots" id="kidKathemDots"></div>
         </div>
       </div>
+    </div>
+
+    <!-- B2. Big events left -->
+    <div class="card">
+      <h2>🎟️ Big Events Left (If You Make It To 82)</h2>
+      <div class="events-grid">
+        <div class="event-item"><div class="event-num" id="evF1Seasons">—</div><div class="event-lbl">🏎️ F1 seasons</div></div>
+        <div class="event-item"><div class="event-num" id="evWorldCups">—</div><div class="event-lbl">⚽ World Cups</div></div>
+        <div class="event-item"><div class="event-num" id="evOlympics">—</div><div class="event-lbl">🥇 Summer Olympics</div></div>
+        <div class="event-item"><div class="event-num" id="evRamadans">—</div><div class="event-lbl">🌙 Ramadans</div></div>
+        <div class="event-item"><div class="event-num" id="evBirthdaysJawad">—</div><div class="event-lbl">🎂 Jawad's birthdays</div></div>
+        <div class="event-item"><div class="event-num" id="evBirthdaysKathem">—</div><div class="event-lbl">🎂 Kathem's birthdays</div></div>
+      </div>
+      <div class="live-note">Big numbers feel infinite. Counted ones don't.</div>
     </div>
 
     <!-- C. Time budget reality -->
@@ -870,193 +938,6 @@
     </div>
   </div>
 
-  <!-- ================= PERSPECTIVE TRACKER ================= -->
-  <div class="view" id="view-tracker">
-    <div class="subnav">
-      <button class="back-btn" onclick="showView('view-home')">← Home</button>
-      <span class="subnav-title">🌤️ Perspective Tracker</span>
-    </div>
-
-    <div class="grid">
-      <div>
-        <div class="card">
-          <h2>✏️ Log a moment</h2>
-
-          <label>Type</label>
-          <div class="segmented" id="typeChips">
-            <div class="seg active" data-val="trigger">Trigger</div>
-            <div class="seg" data-val="gratitude">Gratitude</div>
-          </div>
-
-          <div id="triggerFields">
-            <label>What set it off?</label>
-            <div class="chips" id="causeChips">
-              <div class="chip" data-val="Comparison">Comparison</div>
-              <div class="chip" data-val="Should pattern">Should pattern</div>
-              <div class="chip" data-val="Financial worry">Financial worry</div>
-              <div class="chip" data-val="Proving yourself">Proving yourself</div>
-              <div class="chip" data-val="Work/business">Work/business</div>
-              <div class="chip" data-val="Other">Other</div>
-            </div>
-
-            <label>Early warning signs noticed</label>
-            <div class="chips" id="signChips">
-              <div class="chip" data-val="Racing mind">Racing mind</div>
-              <div class="chip" data-val="Faster heartbeat">Faster heartbeat</div>
-              <div class="chip" data-val="Heaviness">Heaviness</div>
-              <div class="chip" data-val="Moving slow">Moving slow</div>
-              <div class="chip" data-val="Said/thought 'should'">Said/thought "should"</div>
-            </div>
-
-            <label>Used STOP method?</label>
-            <div class="chips" id="stopChips">
-              <div class="chip" data-val="yes">Yes</div>
-              <div class="chip" data-val="no">No</div>
-            </div>
-          </div>
-
-          <div id="gratitudeFields" style="display:none;">
-            <label>What's it for?</label>
-            <div class="chips" id="gratitudeChips">
-              <div class="chip" data-val="Family time">Family time</div>
-              <div class="chip" data-val="Assaleh / marriage">Assaleh / marriage</div>
-              <div class="chip" data-val="Work win">Work win</div>
-              <div class="chip" data-val="Financial progress">Financial progress</div>
-              <div class="chip" data-val="Training / running win">Training / running win</div>
-              <div class="chip" data-val="Other">Other</div>
-            </div>
-          </div>
-
-          <label>Note <span class="hint">(optional)</span></label>
-          <textarea id="noteInput" placeholder="Optional — add detail if you want..."></textarea>
-
-          <button class="primary" id="saveBtn">Save entry</button>
-        </div>
-
-        <div class="card">
-          <div class="toolbar">
-            <h2>📜 History</h2>
-            <div class="toolbar-actions">
-              <button class="ghost" id="exportBtn">Export CSV</button>
-              <button class="ghost" id="clearBtn">Clear all</button>
-            </div>
-          </div>
-          <div id="historyTable"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <h2>❤️ Health Check-in</h2>
-          <div id="healthUpdatedStatus" style="font-size:0.78rem; font-weight:700; margin:-6px 0 16px; display:flex; align-items:center; gap:6px;"></div>
-
-          <div class="health-row">
-            <div class="health-row-head"><span>Energy level</span><span class="health-val" id="hvEnergy">5</span></div>
-            <input type="range" class="health-slider" id="hsEnergy" min="0" max="10" step="1" value="5">
-          </div>
-          <div class="health-row">
-            <div class="health-row-head"><span>Mood / Presence</span><span class="health-val" id="hvMood">5</span></div>
-            <input type="range" class="health-slider" id="hsMood" min="0" max="10" step="1" value="5">
-          </div>
-          <div class="health-row">
-            <div class="health-row-head"><span>Stress level</span><span class="health-val" id="hvStress">5</span></div>
-            <input type="range" class="health-slider" id="hsStress" min="0" max="10" step="1" value="5">
-          </div>
-          <div class="health-row">
-            <div class="health-row-head"><span>Sleep last night</span><span class="health-val" id="hvSleep">7 hrs</span></div>
-            <input type="range" class="health-slider" id="hsSleep" min="0" max="12" step="0.5" value="7">
-          </div>
-          <div class="health-row" style="margin-bottom:0;">
-            <div class="health-row-head"><span>Workouts this week</span><span class="health-val" id="hvWorkouts">2</span></div>
-            <input type="range" class="health-slider" id="hsWorkouts" min="0" max="5" step="1" value="2">
-          </div>
-
-          <div class="mood-history" id="moodHistory"></div>
-
-          <div class="health-score-row">
-            <span class="health-score-label">Overall</span>
-            <span class="health-score" id="healthScore">—</span>
-          </div>
-          <div class="health-note">Listen to your body — recovery isn't linear. High protein, lower carb, keep lifting and running.</div>
-        </div>
-
-        <div class="card">
-          <h2>🏃 Personal Best Tracker</h2>
-          <div style="display:grid; grid-template-columns:110px 1fr; gap:14px;">
-            <div>
-              <label style="margin-top:0;">Distance</label>
-              <select id="pbDistance" style="width:100%; padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--panel2); font-family:inherit; font-size:0.9rem;">
-                <option value="5K">5K</option>
-                <option value="10K">10K</option>
-              </select>
-            </div>
-            <div>
-              <label style="margin-top:0;">Time (mm:ss)</label>
-              <input type="text" id="pbTimeInput" placeholder="e.g. 24:30" inputmode="numeric">
-            </div>
-          </div>
-          <button class="primary" id="pbSaveBtn" style="margin-top:12px;">Log time</button>
-          <div id="pbLatest" style="margin-top:14px;"></div>
-        </div>
-
-        <div class="card">
-          <h2>📊 This week</h2>
-          <div class="stats">
-            <div class="stat tri"><div class="num" id="statTriggers">0</div><div class="lbl">Triggers</div></div>
-            <div class="stat gra"><div class="num" id="statGratitude">0</div><div class="lbl">Gratitude</div></div>
-            <div class="stat str"><div class="num" id="statStreak">0</div><div class="lbl">Day Streak</div></div>
-          </div>
-          <div class="ratio-pill" id="ratioPill">—</div>
-          <div class="segmented" id="trendRangeChips" style="margin-top:16px;">
-            <div class="seg active" data-val="14">2W</div>
-            <div class="seg" data-val="90">3M</div>
-            <div class="seg" data-val="365">1Y</div>
-            <div class="seg" data-val="all">All</div>
-          </div>
-          <div id="chartWrap"><canvas id="trendChart" height="140"></canvas></div>
-        </div>
-
-        <div class="card">
-          <h2>🏷️ Breakdown <span class="hint">(all time)</span></h2>
-          <div id="breakdownWrap"></div>
-        </div>
-
-        <div class="card">
-          <h2>🛑 STOP Method</h2>
-          <div class="stop-steps stop-colors">
-            <div><b>S</b>Stop. Pause whatever you're doing.</div>
-            <div><b>T</b>Take a breath. Slow the body down.</div>
-            <div><b>O</b>Observe. Name the fear underneath, not the costume it's wearing.</div>
-            <div><b>P</b>Proceed. Choose the response your new values would make.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2>💡 Reminders</h2>
-          <div class="stop-steps">
-            <div>Fear is the root. Control is the coping mechanism, not the craving.</div>
-            <div>"Should" in your head = fear talking. Pause and return to now.</div>
-            <div>Old patterns: proving yourself, staying busy, chasing more. New patterns: presence, freedom, family, peace.</div>
-            <div>A dip after a good streak isn't a relapse — it's human fluctuation around a new baseline.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="free-present-anchor">
-      <div class="fp-words">
-        <div class="fp-word">
-          <div class="fp-word-text">Free</div>
-          <div class="fp-word-sub">From obligation, not from work</div>
-        </div>
-        <div class="fp-word">
-          <div class="fp-word-text">Present</div>
-          <div class="fp-word-sub">With Jawad and Kathem now</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- ================= COMPOUND CALCULATOR ================= -->
   <div class="view" id="view-calc">
     <div class="subnav">
@@ -1078,81 +959,6 @@
     </div>
     <div class="calc-frame-wrap">
       <iframe id="calcFrame" src="https://aldabaghmujtaba-bot.github.io/compound-calc/" title="Compound Calculator"></iframe>
-    </div>
-  </div>
-
-  <!-- ================= CHECKLIST ================= -->
-  <div class="view" id="view-checklist">
-    <div class="subnav">
-      <button class="back-btn" onclick="showView('view-home')">← Home</button>
-      <span class="subnav-title">✅ Daily / Weekly Checklist</span>
-    </div>
-
-    <div class="card wr-card" id="wrCard" onclick="toggleWeeklyReview()">
-      <div class="wr-header">
-        <h2 style="margin:0;">🧾 This Week So Far</h2>
-        <span class="wr-toggle" id="wrToggle">Show ▾</span>
-      </div>
-      <div class="wr-body" id="wrBody" style="display:none;">
-        <div class="wr-row"><span class="wr-row-label">Avg. daily completion</span><span class="wr-row-val" id="wrAvgPct">—</span></div>
-        <div class="wr-row"><span class="wr-row-label">Most-missed item</span><span class="wr-row-val" id="wrMostMissed">—</span></div>
-        <div class="wr-row"><span class="wr-row-label">Health score avg</span><span class="wr-row-val" id="wrHealthAvg">—</span></div>
-        <div class="wr-row"><span class="wr-row-label">Mood trend</span><span class="wr-row-val" id="wrMoodTrend">—</span></div>
-        <div class="wr-row"><span class="wr-row-label">Weight change</span><span class="wr-row-val" id="wrWeightChange">—</span></div>
-        <div class="wr-summary" id="wrSummary">—</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>⚖️ Weight Progress</h2>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
-        <div>
-          <label style="margin-top:0;">Starting weight (lbs)</label>
-          <input type="number" id="weightStartInput" placeholder="e.g. 207" inputmode="decimal">
-        </div>
-        <div>
-          <label style="margin-top:0;">Current weight (lbs)</label>
-          <input type="number" id="weightInput" placeholder="e.g. 195" inputmode="decimal">
-        </div>
-      </div>
-      <div class="weight-goal-text">Goal: lose 13 lbs from your starting weight — high protein, lower carb, keep moving</div>
-      <div class="progress-bar" style="margin-top:14px;"><div class="progress-bar-fill" id="weightProgressFill" style="width:0%; background:linear-gradient(90deg, var(--green), var(--teal));"></div></div>
-      <div class="progress-label" id="weightProgressLabel">Enter your starting and current weight to see progress</div>
-      <div class="stats" id="weightStatsGrid" style="display:none; margin-top:14px;">
-        <div class="stat gra"><div class="num" id="weightLbsLost">0</div><div class="lbl">Lbs Lost</div></div>
-        <div class="stat str"><div class="num" id="weightLbsRemaining">0</div><div class="lbl">Lbs To Go</div></div>
-        <div class="stat tri"><div class="num" id="weightPctComplete">0%</div><div class="lbl">Complete</div></div>
-      </div>
-      <div id="weightCelebration" style="display:none; margin-top:14px; padding:12px 14px; border-radius:var(--radius-sm); background:rgba(52,199,89,0.12); color:#249a45; font-weight:700; font-size:0.88rem; text-align:center;">Goal reached 🎉</div>
-      <button class="ghost" id="weightResetBtn" style="margin-top:14px;">Reset starting weight</button>
-    </div>
-
-    <div class="checklist-grid">
-      <div class="card">
-        <h2>☀️ Today <span class="streak-badge low" id="dailyStreakBadge">0 day streak</span></h2>
-        <div class="progress-bar"><div class="progress-bar-fill daily" id="dailyProgressFill" style="width:0%"></div></div>
-        <div class="progress-label" id="dailyProgressLabel">0 of 0 done</div>
-        <div id="dailyList"></div>
-        <div class="cl-report" id="dailyReport"></div>
-        <div class="cl-history" id="dailyHistory"></div>
-        <div class="add-row">
-          <input type="text" id="dailyAddInput" placeholder="Add a daily habit...">
-          <button onclick="addItem('daily')">+</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>🗓️ This Week <span class="streak-badge low" id="weeklyStreakBadge">0 week streak</span></h2>
-        <div class="progress-bar"><div class="progress-bar-fill weekly" id="weeklyProgressFill" style="width:0%"></div></div>
-        <div class="progress-label" id="weeklyProgressLabel">0 of 0 done</div>
-        <div id="weeklyList"></div>
-        <div class="cl-report" id="weeklyReport"></div>
-        <div class="cl-history" id="weeklyHistory"></div>
-        <div class="add-row">
-          <input type="text" id="weeklyAddInput" placeholder="Add a weekly review item...">
-          <button onclick="addItem('weekly')">+</button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -1202,8 +1008,6 @@ function showView(id){
   document.getElementById(id).classList.add('active');
   window.scrollTo(0,0);
   if(id === 'view-home') renderDashboard();
-  if(id === 'view-tracker') renderTracker();
-  if(id === 'view-checklist') renderChecklist();
   if(id === 'view-lifetime') renderLifetime();
   if(id === 'view-calc') renderMilestone();
   if(id === 'view-f1') renderF1();
@@ -1324,6 +1128,80 @@ if(tbSliderEl){
   });
 }
 
+const TAHA_BIRTH = new Date('1985-08-15T00:00:00'); // turning 41 in August 2026
+const TAHA_END = new Date('2067-08-15T00:00:00'); // birth + 82 years
+
+function lifeClockString(age){
+  const frac = Math.min(1, Math.max(0, age / LIFE_EXPECTANCY));
+  const totalMinutes = frac * 24 * 60;
+  let hh = Math.floor(totalMinutes / 60);
+  const mm = Math.floor(totalMinutes % 60);
+  const ampm = hh < 12 ? 'AM' : 'PM';
+  let displayH = hh % 12;
+  if(displayH === 0) displayH = 12;
+  return `${displayH}:${String(mm).padStart(2,'0')} ${ampm}`;
+}
+
+function renderLifeClock(age){
+  const timeEl = document.getElementById('lifeClockTime');
+  if(!timeEl) return;
+  const clockStr = lifeClockString(age);
+  timeEl.textContent = clockStr;
+  const frac = Math.min(1, age / LIFE_EXPECTANCY);
+  document.getElementById('lifeClockFill').style.width = (frac*100).toFixed(1) + '%';
+  const hoursLeft = 24 * (1 - frac);
+  document.getElementById('lifeClockLine').textContent =
+    `It's ${clockStr} in your life. ${hoursLeft.toFixed(1)} hours of the day left — and the afternoon is when the good stuff happens.`;
+}
+
+let liveCounterInterval = null;
+function renderLiveCounters(){
+  const daysEl = document.getElementById('liveDays');
+  if(!daysEl) return;
+  const update = ()=>{
+    const now = Date.now();
+    const msLived = now - TAHA_BIRTH.getTime();
+    const daysLived = Math.floor(msLived / 86400000);
+    const heartbeats = Math.floor((msLived/60000) * 72); // ~72 bpm resting
+    const secondsLeft = Math.max(0, Math.floor((TAHA_END.getTime() - now)/1000));
+    daysEl.textContent = daysLived.toLocaleString();
+    document.getElementById('liveHeartbeats').textContent = (heartbeats/1e9).toFixed(3) + 'B';
+    document.getElementById('liveSecondsLeft').textContent = secondsLeft.toLocaleString();
+  };
+  update();
+  if(liveCounterInterval) clearInterval(liveCounterInterval);
+  liveCounterInterval = setInterval(update, 1000);
+}
+
+function renderKidDots(jawadAge, kathemAge){
+  const kids = [
+    { key:'Jawad', age: jawadAge, color:'var(--blue)' },
+    { key:'Kathem', age: kathemAge, color:'var(--purple)' },
+  ];
+  kids.forEach(k=>{
+    const dotsEl = document.getElementById('kid'+k.key+'Dots');
+    const labelEl = document.getElementById('kid'+k.key+'DotsLabel');
+    if(!dotsEl || !labelEl) return;
+    const weekendsLeft = Math.max(0, Math.round((HOME_LEAVE_AGE - k.age) * 52));
+    labelEl.textContent = `${weekendsLeft} weekends before ${k.key}'s 18 — one dot each`;
+    let html = '';
+    for(let i=0;i<weekendsLeft;i++){ html += `<span class="kid-dot" style="background:${k.color};"></span>`; }
+    dotsEl.innerHTML = html;
+  });
+}
+
+function renderBigEvents(tahaAge, jawadAge, kathemAge){
+  const el = document.getElementById('evF1Seasons');
+  if(!el) return;
+  const yearsLeft = Math.max(0, LIFE_EXPECTANCY - tahaAge);
+  el.textContent = Math.floor(yearsLeft);
+  document.getElementById('evWorldCups').textContent = Math.floor(yearsLeft/4);
+  document.getElementById('evOlympics').textContent = Math.floor(yearsLeft/4);
+  document.getElementById('evRamadans').textContent = Math.floor(yearsLeft);
+  document.getElementById('evBirthdaysJawad').textContent = Math.max(0, Math.floor(HOME_LEAVE_AGE - jawadAge)) + ' at home';
+  document.getElementById('evBirthdaysKathem').textContent = Math.max(0, Math.floor(HOME_LEAVE_AGE - kathemAge)) + ' at home';
+}
+
 function renderLifetime(){
   if(!document.getElementById('ltYearsLeft')) return;
   const elapsedYears = (Date.now() - LIFE_ANCHOR.getTime()) / (1000*60*60*24*365.25);
@@ -1344,13 +1222,19 @@ function renderLifetime(){
   document.getElementById('ltKathem').textContent = kathemLeft.toFixed(1);
   document.getElementById('ltKathemLine').textContent = `${kathemLeft.toFixed(1)} years before he's grown.`;
 
+  // A0/A1. Life clock + live ticking counters
+  renderLifeClock(tahaAge);
+  renderLiveCounters();
+
   // A. Life in weeks hero + bands
   renderLifeWeeksGrid(tahaAge);
   const freedomLeftForBands = Math.max(0, FREEDOM_TARGET_AGE - tahaAge);
   renderLifeWeeksBands(freedomLeftForBands*52, jawadLeft*52, kathemLeft*52);
 
-  // B. Kids' childhood countdown
+  // B. Kids' childhood countdown + weekend dots + big events
   renderKidsCountdown(jawadAge, kathemAge);
+  renderKidDots(jawadAge, kathemAge);
+  renderBigEvents(tahaAge, jawadAge, kathemAge);
 
   // C. Time budget reality (slider default 3.5h on first render)
   const tbSlider = document.getElementById('tbSlider');
@@ -1388,493 +1272,6 @@ function renderLifetime(){
   document.getElementById('ltParentsLine').textContent = `Rough estimate: ~${PARENT_VISITS_PER_YEAR}x/year, ~${PARENT_YEARS_LEFT_EST} years left with them.`;
 }
 
-/* ============ PERSPECTIVE TRACKER ============ */
-const STORAGE_KEY = 'perspective-tracker-entries';
-let entries = [];
-let chart;
-
-function setupChips(containerId, multi){
-  const container = document.getElementById(containerId);
-  container.querySelectorAll('.chip, .seg').forEach(chip=>{
-    chip.addEventListener('click', ()=>{
-      if(!multi){
-        container.querySelectorAll('.chip, .seg').forEach(c=>c.classList.remove('active'));
-        chip.classList.add('active');
-      } else {
-        chip.classList.toggle('active');
-      }
-    });
-  });
-}
-setupChips('typeChips', false);
-setupChips('causeChips', false);
-setupChips('signChips', true);
-setupChips('stopChips', false);
-setupChips('gratitudeChips', false);
-
-document.querySelectorAll('#typeChips .seg').forEach(seg=>{
-  seg.addEventListener('click', ()=>{
-    const val = seg.dataset.val;
-    document.getElementById('triggerFields').style.display = val === 'trigger' ? '' : 'none';
-    document.getElementById('gratitudeFields').style.display = val === 'gratitude' ? '' : 'none';
-  });
-});
-
-function getActive(containerId, multi){
-  const container = document.getElementById(containerId);
-  const active = [...container.querySelectorAll('.chip.active, .seg.active')].map(c=>c.dataset.val);
-  return multi ? active : (active[0] || null);
-}
-
-function saveEntry(){
-  const btn = document.getElementById('saveBtn');
-  if(btn.disabled) return;
-  btn.disabled = true;
-  setTimeout(()=>{ btn.disabled = false; }, 500);
-
-  const type = getActive('typeChips', false) || 'trigger';
-  const cause = type === 'trigger' ? getActive('causeChips', false) : getActive('gratitudeChips', false);
-  const signs = type === 'trigger' ? getActive('signChips', true) : [];
-  const usedStop = type === 'trigger' ? getActive('stopChips', false) : null;
-  const note = document.getElementById('noteInput').value.trim();
-
-  const entry = { id: Date.now(), ts: new Date().toISOString(), type, cause, signs, usedStop, note };
-  entries.unshift(entry);
-  cloudSet(STORAGE_KEY, entries);
-
-  document.getElementById('noteInput').value = '';
-  document.querySelectorAll('#causeChips .chip, #signChips .chip, #stopChips .chip, #gratitudeChips .chip').forEach(c=>c.classList.remove('active'));
-
-  renderTracker();
-}
-document.getElementById('saveBtn').addEventListener('click', saveEntry);
-document.getElementById('noteInput').addEventListener('keydown', (e)=>{
-  if((e.metaKey || e.ctrlKey) && e.key === 'Enter'){
-    e.preventDefault();
-    saveEntry();
-  }
-});
-
-document.getElementById('clearBtn').addEventListener('click', ()=>{
-  if(confirm('Delete all logged entries? This cannot be undone.')){
-    entries = [];
-    cloudSet(STORAGE_KEY, entries);
-    renderTracker();
-  }
-});
-
-document.getElementById('exportBtn').addEventListener('click', ()=>{
-  const sections = [];
-
-  if(entries.length > 0){
-    const header = ['date','type','cause','signs','used_stop','note'];
-    const rows = entries.map(e => [
-      new Date(e.ts).toLocaleString(), e.type, e.cause || '',
-      (e.signs||[]).join('; '), e.usedStop || '', (e.note||'').replace(/"/g,'""')
-    ]);
-    sections.push('PERSPECTIVE ENTRIES\n' + header.join(',') + '\n' + rows.map(r => r.map(v=>`"${v}"`).join(',')).join('\n'));
-  }
-
-  const hv = readHealthValues();
-  const lastUpdated = cloudGet('health-last-updated', null);
-  const healthRows = [
-    ['Energy', hv.energy], ['Mood', hv.mood], ['Stress', hv.stress],
-    ['Sleep (hrs)', hv.sleep], ['Workouts (week)', hv.workouts],
-    ['Last updated', lastUpdated ? new Date(lastUpdated).toLocaleString() : 'Never']
-  ];
-  let healthCsv = 'HEALTH CHECK-IN (current)\nMetric,Value\n' + healthRows.map(r=>`"${r[0]}","${r[1]}"`).join('\n');
-  const moodRows = [];
-  for(let i=29;i>=0;i--){
-    const d = daysAgo(i);
-    const key = 'mood-history-' + d.toISOString().slice(0,10);
-    const val = cloudGet(key, null);
-    if(val !== null) moodRows.push([d.toLocaleDateString(), val]);
-  }
-  if(moodRows.length > 0){
-    healthCsv += '\n\nMOOD HISTORY (last 30 days with data)\nDate,Mood\n' + moodRows.map(r=>`"${r[0]}","${r[1]}"`).join('\n');
-  }
-  sections.push(healthCsv);
-
-  const wStart = cloudGet('weight-start', null);
-  const wCurrent = cloudGet('weight-current', null);
-  if(wStart !== null || wCurrent !== null){
-    const lost = (wStart !== null && wCurrent !== null) ? (wStart - wCurrent).toFixed(1) : '';
-    const weightRows = [
-      ['Starting weight (lbs)', wStart ?? ''], ['Current weight (lbs)', wCurrent ?? ''],
-      ['Lbs lost', lost], ['Exported', new Date().toLocaleString()]
-    ];
-    sections.push('WEIGHT (current snapshot)\nMetric,Value\n' + weightRows.map(r=>`"${r[0]}","${r[1]}"`).join('\n'));
-  }
-
-  if(sections.length === 0){
-    alert('Nothing to export yet — log an entry, check in on health, or enter a weight first.');
-    return;
-  }
-
-  const csv = sections.join('\n\n\n');
-  const blob = new Blob([csv], {type:'text/csv'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = 'perspective-tracker-export.csv';
-  a.click();
-  URL.revokeObjectURL(url);
-});
-
-function daysAgo(n){
-  const d = new Date();
-  d.setDate(d.getDate()-n);
-  d.setHours(0,0,0,0);
-  return d;
-}
-
-function computeStats(){
-  const weekAgo = daysAgo(7);
-  const weekEntries = entries.filter(e => new Date(e.ts) >= weekAgo);
-  const triggers = weekEntries.filter(e=>e.type==='trigger').length;
-  const gratitude = weekEntries.filter(e=>e.type==='gratitude').length;
-
-  let streak = 0;
-  for(let i=0;i<365;i++){
-    const dayStart = daysAgo(i);
-    const dayEnd = daysAgo(i-1);
-    const hasTrigger = entries.some(e=>{
-      const t = new Date(e.ts);
-      return e.type==='trigger' && t>=dayStart && t<dayEnd;
-    });
-    if(hasTrigger) break;
-    streak++;
-  }
-
-  document.getElementById('statTriggers').textContent = triggers;
-  document.getElementById('statGratitude').textContent = gratitude;
-  document.getElementById('statStreak').textContent = streak;
-
-  const ratioPill = document.getElementById('ratioPill');
-  if(ratioPill){
-    if(triggers === 0 && gratitude === 0){
-      ratioPill.textContent = 'Log something to see your ratio';
-      ratioPill.className = 'ratio-pill';
-    } else if(triggers === 0){
-      ratioPill.textContent = `Gratitude:Trigger ratio — ${gratitude}:0 🎉`;
-      ratioPill.className = 'ratio-pill green';
-    } else {
-      const ratio = gratitude / triggers;
-      ratioPill.textContent = `Gratitude:Trigger ratio ${(Math.round(ratio*10)/10)}:1`;
-      ratioPill.className = 'ratio-pill ' + (ratio >= 2 ? 'green' : ratio >= 0.85 ? 'amber' : 'red');
-    }
-  }
-}
-
-let trendRange = '14';
-document.querySelectorAll('#trendRangeChips .seg').forEach(seg=>{
-  seg.addEventListener('click', ()=>{
-    document.querySelectorAll('#trendRangeChips .seg').forEach(s=>s.classList.remove('active'));
-    seg.classList.add('active');
-    trendRange = seg.dataset.val;
-    renderChart();
-  });
-});
-
-function countInRange(start, end, type){
-  return entries.filter(e=>{
-    const t = new Date(e.ts);
-    return e.type===type && t>=start && t<end;
-  }).length;
-}
-
-function renderChart(){
-  const labels = [];
-  const triggerCounts = [];
-  const gratitudeCounts = [];
-  let barThickness = 10;
-
-  if(trendRange === '14'){
-    for(let i=13;i>=0;i--){
-      const start = daysAgo(i);
-      const end = daysAgo(i-1);
-      labels.push(start.toLocaleDateString(undefined,{month:'short',day:'numeric'}));
-      triggerCounts.push(countInRange(start,end,'trigger'));
-      gratitudeCounts.push(countInRange(start,end,'gratitude'));
-    }
-  } else if(trendRange === '90'){
-    barThickness = 16;
-    for(let i=12;i>=0;i--){
-      const start = daysAgo(i*7+6);
-      const end = daysAgo(i*7-1);
-      labels.push(start.toLocaleDateString(undefined,{month:'short',day:'numeric'}));
-      triggerCounts.push(countInRange(start,end,'trigger'));
-      gratitudeCounts.push(countInRange(start,end,'gratitude'));
-    }
-  } else {
-    barThickness = 16;
-    const now = new Date();
-    let monthCount = 12;
-    if(trendRange === 'all'){
-      if(entries.length > 0){
-        const oldest = entries.reduce((min,e)=>{
-          const t = new Date(e.ts);
-          return t < min ? t : min;
-        }, new Date(entries[0].ts));
-        monthCount = (now.getFullYear()-oldest.getFullYear())*12 + (now.getMonth()-oldest.getMonth()) + 1;
-        monthCount = Math.max(monthCount, 1);
-      } else {
-        monthCount = 1;
-      }
-    }
-    for(let i=monthCount-1;i>=0;i--){
-      const start = new Date(now.getFullYear(), now.getMonth()-i, 1);
-      const end = new Date(now.getFullYear(), now.getMonth()-i+1, 1);
-      const label = start.getFullYear()===now.getFullYear()
-        ? start.toLocaleDateString(undefined,{month:'short'})
-        : start.toLocaleDateString(undefined,{month:'short',year:'2-digit'});
-      labels.push(label);
-      triggerCounts.push(countInRange(start,end,'trigger'));
-      gratitudeCounts.push(countInRange(start,end,'gratitude'));
-    }
-  }
-
-  const ctx = document.getElementById('trendChart').getContext('2d');
-  if(chart) chart.destroy();
-  chart = new Chart(ctx, {
-    type:'bar',
-    data:{
-      labels,
-      datasets:[
-        {label:'Triggers', data:triggerCounts, backgroundColor:'#ff5a52', borderRadius:5, maxBarThickness:barThickness},
-        {label:'Gratitude', data:gratitudeCounts, backgroundColor:'#34c759', borderRadius:5, maxBarThickness:barThickness}
-      ]
-    },
-    options:{
-      responsive:true,
-      plugins:{ legend:{ labels:{color:'#79798c', font:{size:10, family:'-apple-system', weight:'600'}, boxWidth:8, usePointStyle:true, pointStyle:'circle'} } },
-      scales:{
-        x:{ticks:{color:'#a5a5b5', font:{size:9}, maxRotation:0, autoSkip:true}, grid:{display:false}, border:{color:'rgba(20,20,43,0.08)'}},
-        y:{ticks:{color:'#a5a5b5', stepSize:1, precision:0, font:{size:9}}, grid:{color:'rgba(20,20,43,0.06)'}, border:{display:false}, beginAtZero:true}
-      }
-    }
-  });
-}
-
-function renderHistory(){
-  const wrap = document.getElementById('historyTable');
-  if(entries.length === 0){
-    wrap.innerHTML = '<div class="empty">No entries yet. Log your first moment above.</div>';
-    return;
-  }
-  const rows = entries.slice(0,50).map(e=>{
-    const date = new Date(e.ts).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
-    const tag = e.type==='trigger' ? '<span class="tag trigger">Trigger</span>' : '<span class="tag gratitude">Gratitude</span>';
-    const detail = e.cause || '—';
-    const signs = e.type==='trigger' && e.signs && e.signs.length ? e.signs.join(', ') : '—';
-    return `<tr>
-      <td>${date}</td>
-      <td>${tag}</td>
-      <td>${detail}</td>
-      <td class="note" title="${signs.replace(/"/g,'&quot;')}">${signs}</td>
-      <td class="note" title="${(e.note||'').replace(/"/g,'&quot;')}">${e.note || ''}</td>
-    </tr>`;
-  }).join('');
-  wrap.innerHTML = `<table>
-    <thead><tr><th>When</th><th>Type</th><th>Cause</th><th>Signs</th><th>Note</th></tr></thead>
-    <tbody>${rows}</tbody>
-  </table>`;
-}
-
-function renderTracker(){
-  computeStats();
-  renderChart();
-  renderHistory();
-  renderHealthCheckin();
-  renderPB();
-  renderBreakdown();
-}
-
-/* ============ BREAKDOWN (frequency per selection) ============ */
-function renderBreakdown(){
-  const wrap = document.getElementById('breakdownWrap');
-  if(entries.length === 0){
-    wrap.innerHTML = '<div class="empty">Log a few moments to see your patterns.</div>';
-    return;
-  }
-
-  const counts = {};
-  entries.forEach(e=>{
-    if(!e.cause) return;
-    const key = e.type + '::' + e.cause;
-    counts[key] = (counts[key] || 0) + 1;
-  });
-
-  function rowsFor(type){
-    return Object.entries(counts)
-      .filter(([k]) => k.startsWith(type + '::'))
-      .map(([k,v]) => ({ label: k.split('::')[1], count: v }))
-      .sort((a,b) => b.count - a.count);
-  }
-
-  function renderRows(rows, colorVar){
-    if(rows.length === 0) return '<div class="empty" style="padding:10px 0;">None logged yet.</div>';
-    const max = rows[0].count;
-    return rows.map(r => `
-      <div style="margin-bottom:10px;">
-        <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:600;margin-bottom:4px;">
-          <span>${r.label}</span><span style="color:var(--muted);">${r.count}×</span>
-        </div>
-        <div class="progress-bar" style="margin-bottom:0;height:6px;">
-          <div class="progress-bar-fill" style="width:${(r.count/max*100)}%; background:${colorVar};"></div>
-        </div>
-      </div>`).join('');
-  }
-
-  const triggerRows = rowsFor('trigger');
-  const gratitudeRows = rowsFor('gratitude');
-
-  wrap.innerHTML = `
-    <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.8px;text-transform:uppercase;color:var(--red);margin-bottom:10px;">Triggers</div>
-    ${renderRows(triggerRows, 'var(--red)')}
-    <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.8px;text-transform:uppercase;color:var(--green);margin:16px 0 10px;">Gratitude</div>
-    ${renderRows(gratitudeRows, 'var(--green)')}
-  `;
-}
-
-/* ============ HEALTH CHECK-IN ============ */
-const HEALTH_KEYS = {
-  energy: 'health-energy', mood: 'health-mood', stress: 'health-stress',
-  sleep: 'health-sleep', workouts: 'health-workouts'
-};
-const HEALTH_DEFAULTS = { energy:5, mood:5, stress:5, sleep:7, workouts:2 };
-
-function healthLevel(kind, val){
-  // Returns 'green' | 'amber' | 'red' per metric-specific thresholds.
-  if(kind === 'stress'){
-    if(val <= 3) return 'green';
-    if(val <= 6) return 'amber';
-    return 'red';
-  }
-  if(kind === 'sleep'){
-    if(val >= 7 && val <= 9) return 'green';
-    if((val >= 6 && val < 7) || (val > 9 && val <= 10)) return 'amber';
-    return 'red';
-  }
-  if(kind === 'workouts'){
-    if(val >= 3) return 'green';
-    if(val >= 1) return 'amber';
-    return 'red';
-  }
-  // energy / mood — higher is better, 0-10 scale
-  if(val >= 7) return 'green';
-  if(val >= 4) return 'amber';
-  return 'red';
-}
-function healthClassFor(level){
-  return level === 'green' ? 'hv-green' : level === 'amber' ? 'hv-amber' : 'hv-red';
-}
-
-function readHealthValues(){
-  const v = {};
-  Object.keys(HEALTH_KEYS).forEach(kind=>{
-    const stored = cloudGet(HEALTH_KEYS[kind], null);
-    v[kind] = stored !== null ? stored : HEALTH_DEFAULTS[kind];
-  });
-  return v;
-}
-
-function renderHealthCheckin(){
-  if(!document.getElementById('hsEnergy')) return;
-  const v = readHealthValues();
-
-  const statusEl = document.getElementById('healthUpdatedStatus');
-  if(statusEl){
-    const lastUpdated = cloudGet('health-last-updated', null);
-    const todayKey = new Date().toISOString().slice(0,10);
-    const updatedToday = lastUpdated && String(lastUpdated).slice(0,10) === todayKey;
-    if(updatedToday){
-      statusEl.innerHTML = `<span class="health-pulse-dot"></span><span style="color:#249a45;">Updated today ✓</span>`;
-    } else {
-      statusEl.innerHTML = `<span style="color:#b5590a;">Not checked in yet</span>`;
-    }
-  }
-
-  document.getElementById('hsEnergy').value = v.energy;
-  document.getElementById('hsMood').value = v.mood;
-  document.getElementById('hsStress').value = v.stress;
-  document.getElementById('hsSleep').value = v.sleep;
-  document.getElementById('hsWorkouts').value = v.workouts;
-
-  const hvEnergy = document.getElementById('hvEnergy');
-  hvEnergy.textContent = v.energy;
-  hvEnergy.className = 'health-val ' + healthClassFor(healthLevel('energy', v.energy));
-
-  const hvMood = document.getElementById('hvMood');
-  hvMood.textContent = v.mood;
-  hvMood.className = 'health-val ' + healthClassFor(healthLevel('mood', v.mood));
-
-  const hvStress = document.getElementById('hvStress');
-  hvStress.textContent = v.stress;
-  hvStress.className = 'health-val ' + healthClassFor(healthLevel('stress', v.stress));
-
-  const hvSleep = document.getElementById('hvSleep');
-  hvSleep.textContent = v.sleep + ' hrs';
-  hvSleep.className = 'health-val ' + healthClassFor(healthLevel('sleep', v.sleep));
-
-  const hvWorkouts = document.getElementById('hvWorkouts');
-  hvWorkouts.textContent = v.workouts;
-  hvWorkouts.className = 'health-val ' + healthClassFor(healthLevel('workouts', v.workouts));
-
-  // Overall score: normalize each metric to a 0-10 "good" scale, then average.
-  const normEnergy = v.energy;
-  const normMood = v.mood;
-  const normStress = 10 - v.stress;
-  const normSleep = Math.max(0, 10 - Math.abs(v.sleep - 8) * 1.5);
-  const normWorkouts = Math.min(10, (v.workouts / 5) * 10);
-  const overall = (normEnergy + normMood + normStress + normSleep + normWorkouts) / 5;
-
-  const scoreEl = document.getElementById('healthScore');
-  scoreEl.textContent = overall.toFixed(1);
-  const scoreLevel = overall >= 7 ? 'green' : overall >= 4 ? 'amber' : 'red';
-  scoreEl.className = 'health-score ' + healthClassFor(scoreLevel);
-
-  cloudSet('health-score-history-' + new Date().toISOString().slice(0,10), overall);
-
-  renderMoodHistory();
-}
-
-function renderMoodHistory(){
-  const wrap = document.getElementById('moodHistory');
-  if(!wrap) return;
-  const dayLabels = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-  const cells = [];
-  for(let i=6;i>=0;i--){
-    const d = daysAgo(i);
-    const key = 'mood-history-' + d.toISOString().slice(0,10);
-    const val = cloudGet(key, null);
-    let cls = 'grey';
-    if(val !== null){
-      cls = val >= 7 ? 'green' : val >= 4 ? 'amber' : 'red';
-    }
-    const label = dayLabels[(d.getDay()+6)%7];
-    cells.push(`<div class="mood-history-day"><div class="mood-dot ${cls}"></div><div class="mood-day-label">${label}</div></div>`);
-  }
-  wrap.innerHTML = cells.join('');
-}
-
-function wireHealthSlider(sliderId, kind){
-  const el = document.getElementById(sliderId);
-  el.addEventListener('input', ()=>{
-    cloudSet(HEALTH_KEYS[kind], parseFloat(el.value));
-    cloudSet('health-last-updated', new Date().toISOString());
-    if(kind === 'mood'){
-      const todayKey = new Date().toISOString().slice(0,10);
-      cloudSet('mood-history-' + todayKey, parseFloat(el.value));
-    }
-    renderHealthCheckin();
-  });
-}
-wireHealthSlider('hsEnergy', 'energy');
-wireHealthSlider('hsMood', 'mood');
-wireHealthSlider('hsStress', 'stress');
-wireHealthSlider('hsSleep', 'sleep');
-wireHealthSlider('hsWorkouts', 'workouts');
-
 /* ============ MILESTONE TRACKER (911 / Lamborghini) ============ */
 const MILESTONE_KEY = 'milestone-target';
 
@@ -1897,494 +1294,6 @@ if(milestoneInput){
     if(isFinite(v) && v > 0){ cloudSet(MILESTONE_KEY, v); }
     renderMilestone();
   });
-}
-
-/* ============ PERSONAL BEST TRACKER ============ */
-const PB_KEY = 'pb-history';
-
-function parseTimeToSeconds(str){
-  const m = (str||'').trim().match(/^(\d{1,3}):([0-5]?\d)$/);
-  if(!m) return null;
-  return parseInt(m[1],10)*60 + parseInt(m[2],10);
-}
-function formatSeconds(s){
-  return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
-}
-
-function renderPB(){
-  const wrap = document.getElementById('pbLatest');
-  if(!wrap) return;
-  const history = cloudGet(PB_KEY, []);
-  if(history.length === 0){
-    wrap.innerHTML = '<div class="empty">No times logged yet. Log your first run above.</div>';
-    return;
-  }
-  // Latest entry per distance, with trend vs the previous entry at that distance
-  const dists = ['5K','10K'];
-  wrap.innerHTML = dists.map(dist=>{
-    const runs = history.filter(h=>h.dist===dist);
-    if(runs.length === 0) return '';
-    const latest = runs[0];
-    let trendHtml = '<span style="color:var(--muted2); font-weight:600;">first entry</span>';
-    if(runs.length > 1){
-      const prev = runs[1];
-      const delta = latest.seconds - prev.seconds;
-      if(delta < 0) trendHtml = `<span style="color:#249a45; font-weight:800;">▼ ${formatSeconds(-delta)} faster</span>`;
-      else if(delta > 0) trendHtml = `<span style="color:#c0392b; font-weight:800;">▲ ${formatSeconds(delta)} slower</span>`;
-      else trendHtml = '<span style="color:var(--muted); font-weight:700;">= same time</span>';
-    }
-    const best = Math.min(...runs.map(r=>r.seconds));
-    const isPB = latest.seconds === best && runs.length > 1;
-    return `<div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-top:1px solid var(--border); font-size:0.86rem;">
-      <span style="font-weight:700;">${dist} — ${formatSeconds(latest.seconds)} ${isPB ? '🏆 PB' : ''}</span>
-      ${trendHtml}
-    </div>`;
-  }).join('');
-}
-
-const pbSaveBtn = document.getElementById('pbSaveBtn');
-if(pbSaveBtn){
-  pbSaveBtn.addEventListener('click', ()=>{
-    const dist = document.getElementById('pbDistance').value;
-    const timeStr = document.getElementById('pbTimeInput').value;
-    const seconds = parseTimeToSeconds(timeStr);
-    if(seconds === null){ alert('Enter time as mm:ss, e.g. 24:30'); return; }
-    const history = cloudGet(PB_KEY, []);
-    history.unshift({ dist, seconds, date: new Date().toISOString().slice(0,10) });
-    cloudSet(PB_KEY, history);
-    document.getElementById('pbTimeInput').value = '';
-    renderPB();
-  });
-}
-
-/* ============ DAILY / WEEKLY CHECKLIST ============ */
-const CL_DAILY_ITEMS_KEY = 'checklist-daily-items';
-const CL_WEEKLY_ITEMS_KEY = 'checklist-weekly-items';
-
-const DEFAULT_DAILY_ITEMS = [
-  {id:'d1', text:'Hit protein target, stayed lower carb'},
-  {id:'d2', text:'Ran or lifted today'},
-  {id:'d3', text:'Tracked/beat a personal time'},
-  {id:'d4', text:'Present with Jawad & Kathem — phone away'},
-  {id:'d5', text:'Checked in with Assaleh'},
-  {id:'d6', text:'Screen time under 2 hours'},
-];
-const DEFAULT_WEEKLY_ITEMS = [
-  {id:'w1', text:'Reviewed running times / progress'},
-  {id:'w2', text:'2-3 lifting sessions completed'},
-  {id:'w3', text:'Quality time with Assaleh — not logistics'},
-  {id:'w4', text:'Reflected on what \'enough\' looks like this week'},
-];
-
-function getChecklistItems(period){
-  const key = period === 'daily' ? CL_DAILY_ITEMS_KEY : CL_WEEKLY_ITEMS_KEY;
-  const defaults = period === 'daily' ? DEFAULT_DAILY_ITEMS : DEFAULT_WEEKLY_ITEMS;
-  let stored = cloudGet(key, null);
-  if(!stored){
-    cloudSet(key, defaults);
-    return defaults;
-  }
-  // Migrate in any new default items the user doesn't have yet (by id),
-  // without touching items they've already customized, checked, or removed.
-  const existingIds = new Set(stored.map(i=>i.id));
-  const missing = defaults.filter(d => !existingIds.has(d.id));
-  if(missing.length > 0){
-    stored = [...stored, ...missing];
-    cloudSet(key, stored);
-  }
-  return stored;
-}
-function saveChecklistItems(period, items){
-  const key = period === 'daily' ? CL_DAILY_ITEMS_KEY : CL_WEEKLY_ITEMS_KEY;
-  cloudSet(key, items);
-}
-
-function getDateKey(){
-  return new Date().toISOString().slice(0,10);
-}
-function getWeekKey(){
-  const d = new Date();
-  d.setHours(0,0,0,0);
-  d.setDate(d.getDate() + 3 - ((d.getDay()+6)%7)); // nearest Thursday (ISO week)
-  const week1 = new Date(d.getFullYear(),0,4);
-  const weekNo = 1 + Math.round(((d - week1) / 86400000 - 3 + ((week1.getDay()+6)%7)) / 7);
-  return `${d.getFullYear()}-W${String(weekNo).padStart(2,'0')}`;
-}
-
-function getDoneIds(period){
-  const key = period === 'daily' ? `checklist-daily-done-${getDateKey()}` : `checklist-weekly-done-${getWeekKey()}`;
-  return { key, done: cloudGet(key, []) };
-}
-function toggleDone(period, id){
-  const { key, done } = getDoneIds(period);
-  const idx = done.indexOf(id);
-  if(idx >= 0) done.splice(idx,1); else done.push(id);
-  cloudSet(key, done);
-  renderChecklist();
-}
-function addItem(period){
-  const inputEl = document.getElementById(period === 'daily' ? 'dailyAddInput' : 'weeklyAddInput');
-  const text = inputEl.value.trim();
-  if(!text) return;
-  const items = getChecklistItems(period);
-  items.push({ id: (period==='daily'?'d':'w') + Date.now(), text });
-  saveChecklistItems(period, items);
-  inputEl.value = '';
-  renderChecklist();
-}
-function deleteItem(period, id){
-  let items = getChecklistItems(period);
-  items = items.filter(i => i.id !== id);
-  saveChecklistItems(period, items);
-  renderChecklist();
-}
-
-function renderChecklistColumn(period){
-  const items = getChecklistItems(period);
-  const { done } = getDoneIds(period);
-  const listEl = document.getElementById(period === 'daily' ? 'dailyList' : 'weeklyList');
-  const fillEl = document.getElementById(period === 'daily' ? 'dailyProgressFill' : 'weeklyProgressFill');
-  const labelEl = document.getElementById(period === 'daily' ? 'dailyProgressLabel' : 'weeklyProgressLabel');
-
-  if(items.length === 0){
-    listEl.innerHTML = '<div class="empty">No items yet. Add one below.</div>';
-    fillEl.style.width = '0%';
-    labelEl.textContent = '0 of 0 done';
-    return;
-  }
-
-  listEl.innerHTML = items.map(item => {
-    const isDone = done.includes(item.id);
-    const cbId = period + '-' + item.id;
-    return `<div class="check-item ${isDone ? 'done' : ''}">
-      <input type="checkbox" id="${cbId}" ${isDone ? 'checked' : ''} onchange="toggleDone('${period}','${item.id}')">
-      <label for="${cbId}">${item.text}</label>
-      <button class="del-btn" onclick="deleteItem('${period}','${item.id}')" title="Remove">✕</button>
-    </div>`;
-  }).join('');
-
-  const donePct = Math.round((done.filter(id => items.some(i=>i.id===id)).length / items.length) * 100);
-  fillEl.style.width = donePct + '%';
-  labelEl.textContent = `${done.filter(id => items.some(i=>i.id===id)).length} of ${items.length} done`;
-
-  renderChecklistReport(period);
-  renderChecklistHistory(period);
-}
-
-function getPeriodDoneKey(period, offsetsAgo){
-  if(period === 'daily'){
-    const d = daysAgo(offsetsAgo);
-    return `checklist-daily-done-${d.toISOString().slice(0,10)}`;
-  }
-  return `checklist-weekly-done-${getWeekKeyOffset(offsetsAgo)}`;
-}
-
-function renderChecklistReport(period){
-  const reportEl = document.getElementById(period === 'daily' ? 'dailyReport' : 'weeklyReport');
-  if(!reportEl) return;
-  const items = getChecklistItems(period);
-  const noun = period === 'daily' ? 'Yesterday' : 'Last week';
-  if(items.length === 0){ reportEl.textContent = ''; reportEl.className = 'cl-report'; return; }
-
-  const prevDone = cloudGet(getPeriodDoneKey(period, 1), []);
-  const doneCount = prevDone.filter(id => items.some(i=>i.id===id)).length;
-  const missed = items.filter(i => !prevDone.includes(i.id)).map(i=>i.text);
-
-  if(missed.length === 0){
-    reportEl.textContent = `${noun}: all ${items.length} ✓`;
-    reportEl.className = 'cl-report perfect';
-  } else {
-    reportEl.textContent = `${noun}: ${doneCount} of ${items.length} — missed: ${missed.join(', ')}`;
-    reportEl.className = 'cl-report';
-  }
-}
-
-function renderChecklistHistory(period){
-  const histEl = document.getElementById(period === 'daily' ? 'dailyHistory' : 'weeklyHistory');
-  if(!histEl) return;
-  const items = getChecklistItems(period);
-
-  let html = '';
-  for(let i=6; i>=0; i--){
-    const key = getPeriodDoneKey(period, i);
-    const doneIds = cloudGet(key, null);
-    let heightPct = 6, cls = 'grey', tooltip = 'No data';
-    if(doneIds !== null && items.length > 0){
-      const doneCount = doneIds.filter(id => items.some(it=>it.id===id)).length;
-      const pct = Math.round((doneCount/items.length)*100);
-      heightPct = Math.max(6, pct);
-      cls = pct >= 100 ? 'green' : pct >= 50 ? 'amber' : 'red';
-      const missed = items.filter(it => !doneIds.includes(it.id)).map(it=>it.text);
-      tooltip = missed.length === 0 ? `All ${items.length} done` : `Missed: ${missed.join(', ')}`;
-    } else if(items.length === 0){
-      tooltip = 'No items';
-    }
-    html += `<div class="cl-history-bar" onclick="this.classList.toggle('tapped')">
-      <div class="cl-history-bar-fill ${cls}" style="height:${heightPct}%;"></div>
-      <div class="cl-history-tooltip">${escapeHtml(tooltip)}</div>
-    </div>`;
-  }
-  histEl.innerHTML = html;
-}
-
-/* ============ STREAK COUNTERS ============ */
-function getWeekKeyOffset(weeksAgo){
-  const d = new Date();
-  d.setHours(0,0,0,0);
-  d.setDate(d.getDate() - weeksAgo*7);
-  d.setDate(d.getDate() + 3 - ((d.getDay()+6)%7)); // nearest Thursday (ISO week)
-  const week1 = new Date(d.getFullYear(),0,4);
-  const weekNo = 1 + Math.round(((d - week1) / 86400000 - 3 + ((week1.getDay()+6)%7)) / 7);
-  return `${d.getFullYear()}-W${String(weekNo).padStart(2,'0')}`;
-}
-function isDayComplete(items, daysAgoN){
-  const d = daysAgo(daysAgoN);
-  const key = `checklist-daily-done-${d.toISOString().slice(0,10)}`;
-  const done = cloudGet(key, []);
-  return items.every(it => done.includes(it.id));
-}
-function isWeekComplete(items, weeksAgoN){
-  const key = `checklist-weekly-done-${getWeekKeyOffset(weeksAgoN)}`;
-  const done = cloudGet(key, []);
-  return items.every(it => done.includes(it.id));
-}
-function computeDailyStreak(){
-  const items = getChecklistItems('daily');
-  if(items.length === 0) return 0;
-  const start = isDayComplete(items, 0) ? 0 : 1; // don't zero out a streak just because today isn't done yet
-  let streak = 0;
-  for(let i = start; i < start + 365; i++){
-    if(isDayComplete(items, i)) streak++; else break;
-  }
-  return streak;
-}
-function computeWeeklyStreak(){
-  const items = getChecklistItems('weekly');
-  if(items.length === 0) return 0;
-  const start = isWeekComplete(items, 0) ? 0 : 1;
-  let streak = 0;
-  for(let i = start; i < start + 104; i++){
-    if(isWeekComplete(items, i)) streak++; else break;
-  }
-  return streak;
-}
-function streakBadgeClass(n){
-  if(n >= 3) return 'high';
-  if(n >= 1) return 'mid';
-  return 'low';
-}
-function renderStreaks(){
-  const dailyStreak = computeDailyStreak();
-  const dailyBadge = document.getElementById('dailyStreakBadge');
-  dailyBadge.textContent = `${dailyStreak} day streak`;
-  dailyBadge.className = 'streak-badge ' + streakBadgeClass(dailyStreak);
-
-  const weeklyStreak = computeWeeklyStreak();
-  const weeklyBadge = document.getElementById('weeklyStreakBadge');
-  weeklyBadge.textContent = `${weeklyStreak} week streak`;
-  weeklyBadge.className = 'streak-badge ' + streakBadgeClass(weeklyStreak);
-}
-
-/* ============ WEIGHT TRACKER ============ */
-function saveWeightStart(val){
-  if(!isFinite(val) || val <= 0) return;
-  cloudSet('weight-start', val);
-  renderWeight();
-}
-function saveWeightCurrent(val){
-  if(!isFinite(val) || val <= 0) return;
-  cloudSet('weight-current', val);
-  cloudSet('weight-history-' + new Date().toISOString().slice(0,10), val);
-  if(cloudGet('weight-start', null) === null){
-    cloudSet('weight-start', val);
-  }
-  renderWeight();
-}
-function resetWeightStart(){
-  if(!confirm('Reset your starting weight? Your current weight will become the new baseline.')) return;
-  const current = cloudGet('weight-current', null);
-  cloudSet('weight-start', current !== null ? current : null);
-  renderWeight();
-}
-function renderWeight(){
-  const startInput = document.getElementById('weightStartInput');
-  const input = document.getElementById('weightInput');
-  const fill = document.getElementById('weightProgressFill');
-  const label = document.getElementById('weightProgressLabel');
-  if(!startInput || !input || !fill || !label) return;
-
-  const current = cloudGet('weight-current', null);
-  const start = cloudGet('weight-start', null);
-  const statsGrid = document.getElementById('weightStatsGrid');
-  const celebration = document.getElementById('weightCelebration');
-
-  if(start !== null) startInput.value = start;
-  if(current !== null) input.value = current;
-
-  if(start === null || current === null){
-    fill.style.width = '0%';
-    label.textContent = 'Enter your starting and current weight to see progress';
-    if(statsGrid) statsGrid.style.display = 'none';
-    if(celebration) celebration.style.display = 'none';
-    return;
-  }
-
-  const totalToLose = 13; // midpoint of the 12-14 lb goal
-  const target = start - totalToLose;
-  const lost = start - current;
-  const remaining = Math.max(0, target - current);
-  const pct = Math.max(0, Math.min(100, Math.round((lost / totalToLose) * 100)));
-  fill.style.width = pct + '%';
-
-  if(statsGrid){
-    statsGrid.style.display = '';
-    document.getElementById('weightLbsLost').textContent = lost.toFixed(1);
-    document.getElementById('weightLbsRemaining').textContent = remaining.toFixed(1);
-    document.getElementById('weightPctComplete').textContent = pct + '%';
-  }
-
-  if(current <= target){
-    label.textContent = `Goal hit — down ${lost.toFixed(1)} lbs from ${start} lbs.`;
-    if(celebration) celebration.style.display = '';
-  } else if(lost <= 0){
-    label.textContent = `Starting point: ${start} lbs → goal ~${target.toFixed(0)} lbs`;
-    if(celebration) celebration.style.display = 'none';
-  } else {
-    label.textContent = `${lost.toFixed(1)} lbs down, ${remaining.toFixed(1)} lbs to go (${pct}%)`;
-    if(celebration) celebration.style.display = 'none';
-  }
-}
-document.getElementById('weightStartInput').addEventListener('change', (e)=>{
-  saveWeightStart(parseFloat(e.target.value));
-});
-document.getElementById('weightInput').addEventListener('change', (e)=>{
-  saveWeightCurrent(parseFloat(e.target.value));
-});
-document.getElementById('weightResetBtn').addEventListener('click', resetWeightStart);
-
-function renderChecklist(){
-  renderChecklistColumn('daily');
-  renderChecklistColumn('weekly');
-  renderStreaks();
-  renderWeight();
-  renderWeeklyReview();
-}
-
-/* ============ WEEKLY REVIEW ============ */
-function getMondayOfThisWeek(){
-  const d = new Date();
-  d.setHours(0,0,0,0);
-  const day = d.getDay(); // 0=Sun..6=Sat
-  const diffToMonday = (day === 0) ? 6 : day - 1;
-  d.setDate(d.getDate() - diffToMonday);
-  return d;
-}
-
-function toggleWeeklyReview(){
-  const body = document.getElementById('wrBody');
-  const toggle = document.getElementById('wrToggle');
-  if(!body || !toggle) return;
-  const isHidden = body.style.display === 'none';
-  body.style.display = isHidden ? '' : 'none';
-  toggle.textContent = isHidden ? 'Hide ▴' : 'Show ▾';
-}
-
-function computeWeeklyReview(){
-  const items = getChecklistItems('daily');
-  const monday = getMondayOfThisWeek();
-  const today = new Date(); today.setHours(0,0,0,0);
-  const daysSoFar = Math.floor((today - monday)/86400000) + 1;
-
-  let pctSum = 0, daysWithData = 0;
-  const missCounts = {};
-  items.forEach(it => missCounts[it.id] = 0);
-
-  let healthSum = 0, healthDays = 0;
-  let moodThisWeekSum = 0, moodThisWeekDays = 0;
-  let firstWeightThisWeek = null;
-
-  for(let i=0; i<daysSoFar; i++){
-    const d = new Date(monday); d.setDate(monday.getDate()+i);
-    const dateKey = d.toISOString().slice(0,10);
-
-    const doneIds = cloudGet(`checklist-daily-done-${dateKey}`, null);
-    if(doneIds !== null && items.length > 0){
-      daysWithData++;
-      const doneCount = doneIds.filter(id => items.some(it=>it.id===id)).length;
-      pctSum += (doneCount/items.length)*100;
-      items.forEach(it => { if(!doneIds.includes(it.id)) missCounts[it.id]++; });
-    }
-
-    const healthVal = cloudGet('health-score-history-'+dateKey, null);
-    if(healthVal !== null){ healthSum += healthVal; healthDays++; }
-
-    const moodVal = cloudGet('mood-history-'+dateKey, null);
-    if(moodVal !== null){ moodThisWeekSum += moodVal; moodThisWeekDays++; }
-
-    const weightVal = cloudGet('weight-history-'+dateKey, null);
-    if(weightVal !== null && firstWeightThisWeek === null){ firstWeightThisWeek = weightVal; }
-  }
-
-  const avgPct = daysWithData > 0 ? (pctSum/daysWithData) : null;
-
-  let mostMissed = null, mostMissedCount = 0;
-  items.forEach(it=>{
-    if(missCounts[it.id] > mostMissedCount){ mostMissedCount = missCounts[it.id]; mostMissed = it.text; }
-  });
-
-  const healthAvg = healthDays > 0 ? (healthSum/healthDays) : null;
-  const moodAvgThisWeek = moodThisWeekDays > 0 ? (moodThisWeekSum/moodThisWeekDays) : null;
-
-  // Mood trend: this week's avg (so far) vs last week's avg
-  let lastWeekSum = 0, lastWeekDays = 0;
-  for(let i=1; i<=7; i++){
-    const d = new Date(monday); d.setDate(monday.getDate()-i);
-    const moodVal = cloudGet('mood-history-'+d.toISOString().slice(0,10), null);
-    if(moodVal !== null){ lastWeekSum += moodVal; lastWeekDays++; }
-  }
-  const moodAvgLastWeek = lastWeekDays > 0 ? (lastWeekSum/lastWeekDays) : null;
-  let moodTrend = 'Not enough data yet';
-  if(moodAvgThisWeek !== null && moodAvgLastWeek !== null){
-    const diff = moodAvgThisWeek - moodAvgLastWeek;
-    moodTrend = diff > 0.5 ? 'Improving ↑' : diff < -0.5 ? 'Declining ↓' : 'Stable →';
-  } else if(moodAvgThisWeek !== null){
-    moodTrend = 'Stable →';
-  }
-
-  const currentWeight = cloudGet('weight-current', null);
-  let weightChangeText = 'Not logged this week';
-  if(firstWeightThisWeek !== null && currentWeight !== null){
-    const delta = currentWeight - firstWeightThisWeek;
-    weightChangeText = delta === 0 ? 'No change' : `${delta > 0 ? '+' : ''}${delta.toFixed(1)} lbs`;
-  } else if(currentWeight !== null){
-    weightChangeText = 'No prior point this week';
-  }
-
-  return { avgPct, mostMissed, mostMissedCount, daysWithData, healthAvg, moodTrend, weightChangeText };
-}
-
-function weeklyReviewSummaryLine(r){
-  if(r.avgPct === null) return 'No checklist data yet this week — check something off to get started.';
-  let lead;
-  if(r.avgPct >= 85) lead = 'Strong week';
-  else if(r.avgPct >= 60) lead = 'Solid week';
-  else if(r.avgPct >= 35) lead = 'Rough week';
-  else lead = 'Tough week';
-  if(r.mostMissed && r.mostMissedCount >= 2){
-    return `${lead} — watch the ${r.mostMissed} item, missed ${r.mostMissedCount} of ${r.daysWithData} days.`;
-  }
-  return `${lead}.`;
-}
-
-function renderWeeklyReview(){
-  if(!document.getElementById('wrAvgPct')) return;
-  const r = computeWeeklyReview();
-  document.getElementById('wrAvgPct').textContent = r.avgPct !== null ? r.avgPct.toFixed(0) + '%' : '—';
-  document.getElementById('wrMostMissed').textContent = r.mostMissed ? `${r.mostMissed} (${r.mostMissedCount}x)` : 'None yet';
-  document.getElementById('wrHealthAvg').textContent = r.healthAvg !== null ? r.healthAvg.toFixed(1) : '—';
-  document.getElementById('wrMoodTrend').textContent = r.moodTrend;
-  document.getElementById('wrWeightChange').textContent = r.weightChangeText;
-  document.getElementById('wrSummary').textContent = weeklyReviewSummaryLine(r);
 }
 
 /* ============ VACATIONS & EXPERIENCES ============ */
@@ -2637,35 +1546,6 @@ const DAILY_QUOTES = [
   "A dip after a good streak isn't a relapse. It's human fluctuation around a new baseline.", // Saturday
 ];
 
-function computeWorkoutsThisMonth(){
-  const now = new Date();
-  const daysInMonthSoFar = now.getDate();
-  let count = 0;
-  for(let d=1; d<=daysInMonthSoFar; d++){
-    const dateKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const doneIds = cloudGet(`checklist-daily-done-${dateKey}`, []);
-    if(doneIds.includes('d2')) count++; // "Ran or lifted today"
-  }
-  return count;
-}
-
-function computePBsLogged(){
-  return cloudGet(PB_KEY, []).length;
-}
-
-function renderDashStreaks(){
-  const wrap = document.getElementById('dashStreaks');
-  if(!wrap) return;
-  const checklistStreak = computeDailyStreak();
-  const workouts = computeWorkoutsThisMonth();
-  const pbs = computePBsLogged();
-  wrap.innerHTML = `
-    <div class="dash-streak-item">🔥 ${checklistStreak} day streak</div>
-    <div class="dash-streak-item">💪 ${workouts} workouts this month</div>
-    <div class="dash-streak-item">🏃 ${pbs} run times logged</div>
-  `;
-}
-
 function renderDashboard(){
   const skel = document.getElementById('dashSkeleton');
   const content = document.getElementById('dashContent');
@@ -2681,33 +1561,15 @@ function renderDashboard(){
   if(greetEl) greetEl.textContent = greeting;
   if(dateEl) dateEl.textContent = dateStr;
 
-  const dailyItems = getChecklistItems('daily');
-  const { done: dailyDone } = getDoneIds('daily');
-  const dailyDoneCount = dailyDone.filter(id => dailyItems.some(i=>i.id===id)).length;
-
-  const hv = readHealthValues();
-  const normEnergy = hv.energy;
-  const normMood = hv.mood;
-  const normStress = 10 - hv.stress;
-  const normSleep = Math.max(0, 10 - Math.abs(hv.sleep - 8) * 1.5);
-  const normWorkouts = Math.min(10, (hv.workouts / 5) * 10);
-  const healthScoreVal = ((normEnergy+normMood+normStress+normSleep+normWorkouts)/5).toFixed(1);
-
-  const weightCurrent = cloudGet('weight-current', null);
-  const weightStart = cloudGet('weight-start', null);
-  let weightPillText = 'No weigh-in yet';
-  if(weightCurrent !== null){
-    if(weightStart !== null){
-      const target = weightStart - 13;
-      const toGo = Math.max(0, weightCurrent - target);
-      weightPillText = `${weightCurrent} lbs · ${toGo.toFixed(0)} to go`;
-    } else {
-      weightPillText = `${weightCurrent} lbs`;
-    }
-  }
-
   const f1Data = getF1Data();
   const f1VisitedCount = F1_RACES.filter(r => f1Data[r.id] && f1Data[r.id].visited).length;
+
+  // Life-clock pill: 82 years mapped onto 6:00 AM -> 12:00 midnight (18 waking hours)
+  const elapsedYears = (Date.now() - LIFE_ANCHOR.getTime()) / (1000*60*60*24*365.25);
+  const tahaAgeNow = ANCHOR_AGE_TAHA + elapsedYears;
+  const clockStr = lifeClockString(tahaAgeNow);
+
+  const weeksLived = Math.floor(tahaAgeNow * 52);
 
   const now2 = new Date(); now2.setHours(0,0,0,0);
   const portugalDate = new Date('2026-08-12T00:00:00');
@@ -2719,9 +1581,8 @@ function renderDashboard(){
   const pillsEl = document.getElementById('dashPills');
   if(pillsEl){
     pillsEl.innerHTML = `
-      <div class="dash-pill">✅ ${dailyDoneCount}/${dailyItems.length} done</div>
-      <div class="dash-pill">❤️ Health ${healthScoreVal}</div>
-      <div class="dash-pill">⚖️ ${weightPillText}</div>
+      <div class="dash-pill">🕐 Life clock: ${clockStr}</div>
+      <div class="dash-pill">🗓️ Week ${weeksLived.toLocaleString()} of 4,264</div>
       <div class="dash-pill">🏎️ ${f1VisitedCount}/${F1_RACES.length} F1</div>
       ${tripPill}
     `;
@@ -2735,7 +1596,8 @@ function renderDashboard(){
   const quoteEl = document.getElementById('dashQuote');
   if(quoteEl) quoteEl.textContent = '"' + DAILY_QUOTES[now.getDay()] + '"';
 
-  renderDashStreaks();
+  const streaksEl = document.getElementById('dashStreaks');
+  if(streaksEl) streaksEl.innerHTML = '';
 
   if(skel) skel.style.display = 'none';
   content.style.display = '';
@@ -2747,13 +1609,11 @@ function renderDashboard(){
 // script below. Everything above this point reads/writes through them
 // instead of localStorage, so data follows you across devices.
 function refreshAll(){
-  entries = cloudGet(STORAGE_KEY, []);
   const activeView = document.querySelector('.view.active');
   const activeId = activeView ? activeView.id : 'view-home';
   if(activeId === 'view-home') renderDashboard();
-  if(activeId === 'view-tracker') renderTracker();
-  if(activeId === 'view-checklist') renderChecklist();
   if(activeId === 'view-lifetime') renderLifetime();
+  if(activeId === 'view-calc') renderMilestone();
   if(activeId === 'view-f1') renderF1();
   if(activeId === 'view-vacations') renderVacations();
 }
