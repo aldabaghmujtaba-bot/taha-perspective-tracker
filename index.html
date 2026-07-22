@@ -531,6 +531,37 @@
   .ratio-pill.amber{ background:rgba(255,159,67,0.16); color:#b5590a; }
   .ratio-pill.red{ background:rgba(255,90,82,0.14); color:#c0392b; }
 
+  /* ---------- Lifetime hard-hit sections ---------- */
+  .lt-headline{ text-align:center; background:linear-gradient(135deg, var(--text), #2f2f42); color:#fff; }
+  .lt-headline-big{ font-size:1.5rem; font-weight:800; letter-spacing:-0.02em; color:#fff; line-height:1.25; }
+  .lt-headline-sub{ font-size:0.9rem; font-weight:600; opacity:0.85; margin-top:8px; color:#fff; }
+  .lt-lifebar-track{ height:12px; border-radius:8px; background:rgba(255,255,255,0.18); overflow:hidden; margin-top:18px; }
+  .lt-lifebar-fill{ height:100%; border-radius:8px; background:linear-gradient(90deg, var(--pink), var(--orange)); }
+  .lt-lifebar-label{ font-size:0.76rem; font-weight:700; opacity:0.9; margin-top:8px; color:#fff; }
+
+  .lt-clock-card{ text-align:center; }
+  .lt-clock-time{ font-size:3rem; font-weight:800; letter-spacing:-0.03em; margin:4px 0 2px;
+    background:linear-gradient(120deg, var(--pink), var(--orange)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lt-clock-line{ font-size:0.9rem; color:var(--muted); font-weight:600; }
+
+  .live-num-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  @media (max-width:600px){ .live-num-grid{ grid-template-columns:1fr; } }
+  .live-num-item{ background:var(--panel2); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px 10px; text-align:center; }
+  .live-num{ font-size:1.3rem; font-weight:800; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
+  .live-lbl{ font-size:0.66rem; font-weight:800; letter-spacing:0.8px; text-transform:uppercase; color:var(--muted); margin-top:4px; }
+  .live-note{ margin-top:14px; font-size:0.8rem; color:var(--muted); font-weight:600; text-align:center; }
+
+  .lt-parents-card{ text-align:center; background:linear-gradient(160deg, rgba(255,90,82,0.10), rgba(157,108,255,0.08)); }
+  .lt-parents-big{ font-size:2.6rem; font-weight:800; letter-spacing:-0.03em; color:var(--red); }
+  .lt-parents-line{ font-size:0.9rem; color:var(--muted); font-weight:600; line-height:1.5; margin-top:6px; }
+
+  .kid-dots-label{ font-size:0.66rem; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; color:var(--muted); margin-top:14px; }
+  .kid-dots{ display:flex; flex-wrap:wrap; gap:3px; margin-top:8px; }
+  .kid-dot{ width:6px; height:6px; border-radius:50%; }
+  .kid-events{ display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; }
+  .kid-event{ font-size:0.72rem; font-weight:700; color:var(--muted); }
+  .kid-event b{ color:var(--text); font-size:0.9rem; }
+
   /* ---------- Life in weeks (hero) ---------- */
   .lw-hero{ overflow:hidden; }
   .lw-sub{ font-size:0.82rem; color:var(--muted); margin:-6px 0 16px; }
@@ -692,32 +723,39 @@
     </div>
 
     <div class="tile-grid">
+      <div class="tile t4" onclick="showView('view-lifetime')">
+        <span class="arrow">→</span>
+        <div class="tile-icon">⏳</div>
+        <h3>Lifetime Perspective</h3>
+        <p>The numbers that actually matter — time left, not time spent.</p>
+      </div>
+
       <div class="tile t1" onclick="showView('view-tracker')">
         <span class="arrow">→</span>
-        <div class="tile-icon">🌤️</div>
-        <h3>Perspective Tracker</h3>
-        <p>Catch the pattern before it catches you. Log triggers and gratitude moments, track streaks.</p>
+        <div class="tile-icon">🧠</div>
+        <h3>Mental Health</h3>
+        <p>Catch the pattern before it catches you. Log triggers and gratitude, use the STOP method.</p>
       </div>
 
-      <div class="tile t2" onclick="showView('view-calc')">
+      <div class="tile t3" onclick="showView('view-health')">
         <span class="arrow">→</span>
-        <div class="tile-icon">📈</div>
-        <h3>Compound Calculator</h3>
-        <p>Compounding &amp; timeline planner — and your freedom-number milestone.</p>
+        <div class="tile-icon">💪</div>
+        <h3>Physical Health</h3>
+        <p>Daily check-in, weight goal, and your own health habits — all in one place.</p>
       </div>
 
-      <div class="tile t3" onclick="showView('view-checklist')">
+      <div class="tile t2" onclick="showView('view-checklist')">
         <span class="arrow">→</span>
         <div class="tile-icon">✅</div>
         <h3>Daily / Weekly Checklist</h3>
         <p>Small daily habits and weekly reviews that keep the plan honest.</p>
       </div>
 
-      <div class="tile t4" onclick="showView('view-lifetime')">
+      <div class="tile t2" onclick="showView('view-calc')">
         <span class="arrow">→</span>
-        <div class="tile-icon">⏳</div>
-        <h3>Lifetime Perspective</h3>
-        <p>The numbers that actually matter — time left, not time spent.</p>
+        <div class="tile-icon">📈</div>
+        <h3>Compound Calculator</h3>
+        <p>Compounding &amp; timeline planner for the freedom number.</p>
       </div>
 
       <div class="tile t5" onclick="showView('view-vacations')">
@@ -744,6 +782,40 @@
     </div>
 
     <div id="lifetimeBody" style="display:none;">
+
+    <!-- Headline hit -->
+    <div class="card lt-headline">
+      <div class="lt-headline-big" id="ltHeadlineBig">—</div>
+      <div class="lt-headline-sub" id="ltHeadlineSub">—</div>
+      <div class="lt-lifebar-track"><div class="lt-lifebar-fill" id="ltLifeBarFill" style="width:0%;"></div></div>
+      <div class="lt-lifebar-label" id="ltLifeBarLabel">—</div>
+    </div>
+
+    <!-- Life as one day -->
+    <div class="card lt-clock-card">
+      <h2>🕐 If Your Whole Life Were One Day</h2>
+      <div class="lt-clock-time" id="ltClockTime">—</div>
+      <div class="lt-clock-line" id="ltClockLine">—</div>
+    </div>
+
+    <!-- Live ticking counters -->
+    <div class="card">
+      <h2>⏱️ Right Now, Ticking</h2>
+      <div class="live-num-grid">
+        <div class="live-num-item"><div class="live-num" id="liveDays">—</div><div class="live-lbl">Days lived</div></div>
+        <div class="live-num-item"><div class="live-num" id="liveHeartbeats">—</div><div class="live-lbl">Heartbeats (est.)</div></div>
+        <div class="live-num-item"><div class="live-num" id="liveSecondsLeft">—</div><div class="live-lbl">Seconds remaining</div></div>
+      </div>
+      <div class="live-note">That last number drops every second you watch it. That's the whole point.</div>
+    </div>
+
+    <!-- The hardest one: parents -->
+    <div class="card lt-parents-card" id="ltParentsCard" style="display:none;">
+      <h2>🧓 The Number Most People Avoid</h2>
+      <div class="lt-parents-big" id="ltParentsBig">—</div>
+      <div class="lt-parents-line" id="ltParentsLine">—</div>
+    </div>
+
     <!-- A. Life in weeks -->
     <div class="card lw-hero">
       <h2>🗓️ Your Life in Weeks</h2>
@@ -806,11 +878,11 @@
     </div><!-- /lifetimeBody -->
   </div>
 
-  <!-- ================= PERSPECTIVE TRACKER ================= -->
+  <!-- ================= MENTAL HEALTH ================= -->
   <div class="view" id="view-tracker">
     <div class="subnav">
       <button class="back-btn" onclick="showView('view-home')">← Home</button>
-      <span class="subnav-title">🌤️ Perspective Tracker</span>
+      <span class="subnav-title">🧠 Mental Health</span>
     </div>
 
     <div class="grid">
@@ -883,40 +955,6 @@
 
       <div>
         <div class="card">
-          <h2>❤️ Health Check-in</h2>
-          <div id="healthUpdatedStatus" style="font-size:0.78rem; font-weight:700; margin:-6px 0 16px; display:flex; align-items:center; gap:6px;"></div>
-
-          <div class="health-row">
-            <div class="health-row-head"><span>Energy level</span><span class="health-val" id="hvEnergy">5</span></div>
-            <input type="range" class="health-slider" id="hsEnergy" min="0" max="10" step="1" value="5">
-          </div>
-          <div class="health-row">
-            <div class="health-row-head"><span>Mood / Presence</span><span class="health-val" id="hvMood">5</span></div>
-            <input type="range" class="health-slider" id="hsMood" min="0" max="10" step="1" value="5">
-          </div>
-          <div class="health-row">
-            <div class="health-row-head"><span>Stress level</span><span class="health-val" id="hvStress">5</span></div>
-            <input type="range" class="health-slider" id="hsStress" min="0" max="10" step="1" value="5">
-          </div>
-          <div class="health-row">
-            <div class="health-row-head"><span>Sleep last night</span><span class="health-val" id="hvSleep">7 hrs</span></div>
-            <input type="range" class="health-slider" id="hsSleep" min="0" max="12" step="0.5" value="7">
-          </div>
-          <div class="health-row" style="margin-bottom:0;">
-            <div class="health-row-head"><span>Workouts this week</span><span class="health-val" id="hvWorkouts">2</span></div>
-            <input type="range" class="health-slider" id="hsWorkouts" min="0" max="5" step="1" value="2">
-          </div>
-
-          <div class="mood-history" id="moodHistory"></div>
-
-          <div class="health-score-row">
-            <span class="health-score-label">Overall</span>
-            <span class="health-score" id="healthScore">—</span>
-          </div>
-          <div class="health-note">Recovery isn't linear. One low day inside a good stretch is noise, not the trend.</div>
-        </div>
-
-        <div class="card">
           <h2>📊 This week</h2>
           <div class="stats">
             <div class="stat tri"><div class="num" id="statTriggers">0</div><div class="lbl">Triggers</div></div>
@@ -981,14 +1019,6 @@
       <span class="subnav-title">📈 Compound Calculator</span>
     </div>
 
-    <div class="card" style="margin-bottom:20px;">
-      <h2>🎯 Your Freedom Milestone</h2>
-      <div id="milestoneFraming" style="font-size:0.9rem; font-weight:600; line-height:1.5;">—</div>
-      <label>Target portfolio number (optional)</label>
-      <input type="number" id="milestoneTarget" placeholder="e.g. 2000000" inputmode="numeric">
-      <div id="milestoneTargetDisplay" style="margin-top:10px; font-size:0.82rem; color:var(--muted); font-weight:700;"></div>
-    </div>
-
     <div class="calc-note">
       <span>Live-loaded compound calculator — needs an internet connection.</span>
       <a href="https://aldabaghmujtaba-bot.github.io/compound-calc/" target="_blank" rel="noopener">Open in new tab ↗</a>
@@ -1020,34 +1050,6 @@
       </div>
     </div>
 
-    <div class="card">
-      <h2>⚖️ Weight Progress</h2>
-      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
-        <div>
-          <label style="margin-top:0;">Starting (lbs)</label>
-          <input type="number" id="weightStartInput" placeholder="e.g. 190" inputmode="decimal">
-        </div>
-        <div>
-          <label style="margin-top:0;">Current (lbs)</label>
-          <input type="number" id="weightInput" placeholder="e.g. 183" inputmode="decimal">
-        </div>
-        <div>
-          <label style="margin-top:0;">Goal (lbs)</label>
-          <input type="number" id="weightGoalInput" placeholder="e.g. 175" inputmode="decimal">
-        </div>
-      </div>
-      <div class="weight-goal-text" id="weightGoalText">Set your starting, current, and goal weight to track progress toward your own target.</div>
-      <div class="progress-bar" style="margin-top:14px;"><div class="progress-bar-fill" id="weightProgressFill" style="width:0%; background:linear-gradient(90deg, var(--green), var(--teal));"></div></div>
-      <div class="progress-label" id="weightProgressLabel">Enter your starting and current weight to see progress</div>
-      <div class="stats" id="weightStatsGrid" style="display:none; margin-top:14px;">
-        <div class="stat gra"><div class="num" id="weightLbsLost">0</div><div class="lbl">Lbs Lost</div></div>
-        <div class="stat str"><div class="num" id="weightLbsRemaining">0</div><div class="lbl">Lbs To Go</div></div>
-        <div class="stat tri"><div class="num" id="weightPctComplete">0%</div><div class="lbl">Complete</div></div>
-      </div>
-      <div id="weightCelebration" style="display:none; margin-top:14px; padding:12px 14px; border-radius:var(--radius-sm); background:rgba(52,199,89,0.12); color:#249a45; font-weight:700; font-size:0.88rem; text-align:center;">Goal reached 🎉</div>
-      <button class="ghost" id="weightResetBtn" style="margin-top:14px;">Reset starting weight</button>
-    </div>
-
     <div class="checklist-grid">
       <div class="card">
         <h2>☀️ Today <span class="streak-badge low" id="dailyStreakBadge">0 day streak</span></h2>
@@ -1072,6 +1074,96 @@
         <div class="add-row">
           <input type="text" id="weeklyAddInput" placeholder="Add a weekly review item...">
           <button onclick="addItem('weekly')">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PHYSICAL HEALTH ================= -->
+  <div class="view" id="view-health">
+    <div class="subnav">
+      <button class="back-btn" onclick="showView('view-home')">← Home</button>
+      <span class="subnav-title">💪 Physical Health</span>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2>❤️ Daily Check-in</h2>
+          <div id="healthUpdatedStatus" style="font-size:0.78rem; font-weight:700; margin:-6px 0 16px; display:flex; align-items:center; gap:6px;"></div>
+
+          <div class="health-row">
+            <div class="health-row-head"><span>Energy level</span><span class="health-val" id="hvEnergy">5</span></div>
+            <input type="range" class="health-slider" id="hsEnergy" min="0" max="10" step="1" value="5">
+          </div>
+          <div class="health-row">
+            <div class="health-row-head"><span>Mood / Presence</span><span class="health-val" id="hvMood">5</span></div>
+            <input type="range" class="health-slider" id="hsMood" min="0" max="10" step="1" value="5">
+          </div>
+          <div class="health-row">
+            <div class="health-row-head"><span>Stress level</span><span class="health-val" id="hvStress">5</span></div>
+            <input type="range" class="health-slider" id="hsStress" min="0" max="10" step="1" value="5">
+          </div>
+          <div class="health-row">
+            <div class="health-row-head"><span>Sleep last night</span><span class="health-val" id="hvSleep">7 hrs</span></div>
+            <input type="range" class="health-slider" id="hsSleep" min="0" max="12" step="0.5" value="7">
+          </div>
+          <div class="health-row" style="margin-bottom:0;">
+            <div class="health-row-head"><span>Workouts this week</span><span class="health-val" id="hvWorkouts">2</span></div>
+            <input type="range" class="health-slider" id="hsWorkouts" min="0" max="5" step="1" value="2">
+          </div>
+
+          <div class="mood-history" id="moodHistory"></div>
+
+          <div class="health-score-row">
+            <span class="health-score-label">Overall</span>
+            <span class="health-score" id="healthScore">—</span>
+          </div>
+          <div class="health-note">Recovery isn't linear. One low day inside a good stretch is noise, not the trend.</div>
+        </div>
+
+        <div class="card">
+          <h2>⚖️ Weight Progress</h2>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+            <div>
+              <label style="margin-top:0;">Starting (lbs)</label>
+              <input type="number" id="weightStartInput" placeholder="e.g. 190" inputmode="decimal">
+            </div>
+            <div>
+              <label style="margin-top:0;">Current (lbs)</label>
+              <input type="number" id="weightInput" placeholder="e.g. 183" inputmode="decimal">
+            </div>
+            <div>
+              <label style="margin-top:0;">Goal (lbs)</label>
+              <input type="number" id="weightGoalInput" placeholder="e.g. 175" inputmode="decimal">
+            </div>
+          </div>
+          <div class="weight-goal-text" id="weightGoalText">Set your starting, current, and goal weight to track progress toward your own target.</div>
+          <div class="progress-bar" style="margin-top:14px;"><div class="progress-bar-fill" id="weightProgressFill" style="width:0%; background:linear-gradient(90deg, var(--green), var(--teal));"></div></div>
+          <div class="progress-label" id="weightProgressLabel">Enter your starting and current weight to see progress</div>
+          <div class="stats" id="weightStatsGrid" style="display:none; margin-top:14px;">
+            <div class="stat gra"><div class="num" id="weightLbsLost">0</div><div class="lbl">Lbs Lost</div></div>
+            <div class="stat str"><div class="num" id="weightLbsRemaining">0</div><div class="lbl">Lbs To Go</div></div>
+            <div class="stat tri"><div class="num" id="weightPctComplete">0%</div><div class="lbl">Complete</div></div>
+          </div>
+          <div id="weightCelebration" style="display:none; margin-top:14px; padding:12px 14px; border-radius:var(--radius-sm); background:rgba(52,199,89,0.12); color:#249a45; font-weight:700; font-size:0.88rem; text-align:center;">Goal reached 🎉</div>
+          <button class="ghost" id="weightResetBtn" style="margin-top:14px;">Reset starting weight</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>💪 Health Habits <span class="streak-badge low" id="healthStreakBadge">0 day streak</span></h2>
+          <p class="settings-help">Optional — your own physical-health checklist: workouts, meals, water, sleep, whatever you're building. Add, edit, or delete freely.</p>
+          <div class="progress-bar"><div class="progress-bar-fill daily" id="healthProgressFill" style="width:0%"></div></div>
+          <div class="progress-label" id="healthProgressLabel">0 of 0 done</div>
+          <div id="healthList"></div>
+          <div class="cl-report" id="healthReport"></div>
+          <div class="cl-history" id="healthHistory"></div>
+          <div class="add-row">
+            <input type="text" id="healthAddInput" placeholder="Add a health habit...">
+            <button onclick="addItem('health')">+</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1145,8 +1237,17 @@
     </div>
 
     <div class="card">
+      <h2>🧓 Your Parents <span class="hint">(optional, but this one hits hard)</span></h2>
+      <p class="settings-help">If your parents are living, this powers the single most sobering number in the app: how many more times you'll realistically see them.</p>
+      <label style="margin-top:0;">Times a year you typically see them</label>
+      <input type="number" id="setParentVisitsPerYear" placeholder="e.g. 15" inputmode="numeric">
+      <label>Roughly how many more years you expect to have with them</label>
+      <input type="number" id="setParentYearsLeft" placeholder="e.g. 20" inputmode="numeric">
+    </div>
+
+    <div class="card">
       <h2>⚖️ Weight Goal</h2>
-      <p class="settings-help">Sets up the weight tracker so it measures against your own goal — not a preset. Optional; you can also set it later in the Checklist tab.</p>
+      <p class="settings-help">Sets up the weight tracker so it measures against your own goal — not a preset. Optional; you can also set it in the Physical Health tab.</p>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
         <div>
           <label style="margin-top:0;">Starting weight (lbs)</label>
@@ -1193,6 +1294,7 @@ function showView(id){
   if(id === 'view-home') renderDashboard();
   if(id === 'view-tracker') renderTracker();
   if(id === 'view-checklist') renderChecklist();
+  if(id === 'view-health') renderHealth();
   if(id === 'view-lifetime') renderLifetime();
   if(id === 'view-vacations') renderVacations();
   if(id === 'view-settings') renderSettingsForm();
@@ -1208,7 +1310,7 @@ const SETTINGS_KEY = 'user-settings';
 const SETTINGS_DEFAULTS = {
   name:'', birthdate:'', lifeExp:82, partner:'', partnerBirthdate:'', values:'',
   freedomAge:null, freedomLabel:'', monthlyContribution:null, homeLeaveAge:18,
-  startWeight:null, goalWeight:null, kids:[]
+  startWeight:null, goalWeight:null, parentVisitsPerYear:null, parentYearsLeft:null, kids:[]
 };
 function getSettings(){
   const s = cloudGet(SETTINGS_KEY, null);
@@ -1256,6 +1358,8 @@ function renderSettingsForm(){
   set('setHomeLeaveAge', s.homeLeaveAge);
   set('setStartWeight', s.startWeight);
   set('setGoalWeight', s.goalWeight);
+  set('setParentVisitsPerYear', s.parentVisitsPerYear);
+  set('setParentYearsLeft', s.parentYearsLeft);
   kidsDraft = (s.kids || []).map(k => ({ name:k.name, birthdate:k.birthdate }));
   renderKidsEditor();
 }
@@ -1276,6 +1380,8 @@ function saveSettingsFromForm(){
     homeLeaveAge: num('setHomeLeaveAge') || 18,
     startWeight: num('setStartWeight'),
     goalWeight: num('setGoalWeight'),
+    parentVisitsPerYear: num('setParentVisitsPerYear'),
+    parentYearsLeft: num('setParentYearsLeft'),
     kids: kidsDraft.filter(k => (k.name||'').trim()).map(k => ({ name:k.name.trim(), birthdate:k.birthdate })),
   };
   saveSettings(s);
@@ -1302,32 +1408,6 @@ function applyPersonalization(){
   // Personalize the gratitude "partner" chip label live.
   const partnerChip = document.querySelector('#gratitudeChips .chip[data-val="Partner / relationship"]');
   if(partnerChip && s.partner) partnerChip.textContent = s.partner;
-  renderMilestone();
-}
-
-function renderMilestone(){
-  const s = getSettings();
-  const framing = document.getElementById('milestoneFraming');
-  const input = document.getElementById('milestoneTarget');
-  const display = document.getElementById('milestoneTargetDisplay');
-  if(framing){
-    if(s.freedomAge && s.freedomLabel){
-      framing.textContent = `Target age: ${s.freedomAge} · ${s.freedomLabel}`;
-    } else if(s.freedomAge){
-      framing.textContent = `Target age: ${s.freedomAge} · The milestone isn't the goal — the freedom behind it is.`;
-    } else {
-      framing.textContent = 'Set a freedom-target age in Settings to anchor this. The milestone isn\'t the goal — the freedom behind it is.';
-    }
-  }
-  if(input && display){
-    const target = cloudGet('milestone-target', null);
-    if(target !== null){
-      input.value = target;
-      display.textContent = `Target: $${Number(target).toLocaleString()}${s.freedomAge ? ' by age ' + s.freedomAge : ''}.`;
-    } else {
-      display.textContent = 'No target set yet — the number can come later.';
-    }
-  }
 }
 
 document.addEventListener('DOMContentLoaded', ()=>{
@@ -1341,12 +1421,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
       Object.keys(localStorage).filter(k => k.startsWith(LS_PREFIX)).forEach(k => localStorage.removeItem(k));
       location.reload();
     }
-  });
-  const milestoneInput = document.getElementById('milestoneTarget');
-  if(milestoneInput) milestoneInput.addEventListener('change', (e)=>{
-    const v = parseFloat(e.target.value);
-    if(isFinite(v) && v > 0) cloudSet('milestone-target', v);
-    renderMilestone();
   });
   applyPersonalization();
 });
@@ -1416,21 +1490,95 @@ function renderKidsCountdown(kids, homeLeaveAge){
     const pct = Math.min(100, Math.max(0, (k.age / homeLeaveAge) * 100));
     const magicLeft = Math.max(0, MAGIC_YEARS_CUTOFF - k.age);
     const color = KID_COLORS[i % KID_COLORS.length];
+    const yearsAtHomeLeft = Math.max(0, homeLeaveAge - k.age);
+    const weekendsLeft = Math.round(yearsAtHomeLeft * 52);
+    const summersLeft = Math.max(0, Math.ceil(yearsAtHomeLeft));
+    const birthdaysLeft = Math.max(0, Math.ceil(homeLeaveAge - k.age));
     const magicLine = magicLeft > 0
       ? `~${magicLeft.toFixed(1)} "magic years" left — before friends become the center of ${escapeHtml(k.name)}'s world`
       : `The magic years (0–12) have passed for ${escapeHtml(k.name)} — presence still matters, just differently now`;
     const tailLine = k.age < MAGIC_YEARS_CUTOFF
       ? `By the time ${escapeHtml(k.name)} is 12, you'll have spent ~75% of the total in-person time you'll ever spend with them.`
       : `~75% of the total in-person time you'll ever spend with ${escapeHtml(k.name)} has likely already happened. What's left is the rare part — spend it on purpose.`;
+    // Weekend dots — one dot per weekend left at home (capped for layout sanity)
+    const dotCount = Math.min(weekendsLeft, 1040); // ~20yrs cap
+    let dots = '';
+    for(let d=0; d<dotCount; d++){ dots += `<span class="kid-dot" style="background:${color};"></span>`; }
     return `<div class="kid-card">
       <div class="kid-card-name">👶 ${escapeHtml(k.name)}</div>
       <div class="kid-card-age">${k.age.toFixed(1)} years old</div>
       <div class="progress-bar"><div class="progress-bar-fill" style="width:${pct.toFixed(0)}%; background:linear-gradient(90deg, ${color}, var(--orange));"></div></div>
       <div class="kid-card-pct">${pct.toFixed(0)}% of childhood-at-home already gone</div>
+      <div class="kid-events">
+        <div class="kid-event"><b>${summersLeft}</b> summers left</div>
+        <div class="kid-event"><b>${birthdaysLeft}</b> birthdays at home</div>
+        <div class="kid-event"><b>${weekendsLeft.toLocaleString()}</b> weekends left</div>
+      </div>
       <div class="kid-card-line">${magicLine}</div>
       <div class="kid-card-tail">${tailLine}</div>
+      <div class="kid-dots-label">Every weekend left with ${escapeHtml(k.name)} at home — one dot each</div>
+      <div class="kid-dots">${dots}</div>
     </div>`;
   }).join('');
+}
+
+function renderLtHeadline(age, lifeExp, yearsLeft){
+  const pctLived = Math.min(100, (age / lifeExp) * 100);
+  const big = document.getElementById('ltHeadlineBig');
+  const sub = document.getElementById('ltHeadlineSub');
+  const barFill = document.getElementById('ltLifeBarFill');
+  const barLabel = document.getElementById('ltLifeBarLabel');
+  if(big) big.textContent = `You've already lived ${pctLived.toFixed(1)}% of your life.`;
+  if(sub) sub.textContent = `About ${Math.round(yearsLeft)} years — ${Math.round(yearsLeft*12)} months — left, if you're lucky enough to reach ${lifeExp}.`;
+  if(barFill) barFill.style.width = pctLived.toFixed(1) + '%';
+  if(barLabel) barLabel.textContent = `${pctLived.toFixed(0)}% behind you · ${(100-pctLived).toFixed(0)}% ahead`;
+}
+
+function renderLtClock(age, lifeExp){
+  const timeEl = document.getElementById('ltClockTime');
+  const lineEl = document.getElementById('ltClockLine');
+  if(!timeEl) return;
+  const frac = Math.min(1, Math.max(0, age / lifeExp));
+  const totalMinutes = frac * 24 * 60;
+  let hh = Math.floor(totalMinutes / 60);
+  const mm = Math.floor(totalMinutes % 60);
+  const ampm = hh < 12 ? 'AM' : 'PM';
+  let displayH = hh % 12; if(displayH === 0) displayH = 12;
+  timeEl.textContent = `${displayH}:${String(mm).padStart(2,'0')} ${ampm}`;
+  const hoursLeft = 24 * (1 - frac);
+  if(lineEl) lineEl.textContent = `It's ${timeEl.textContent} in your one day. ${hoursLeft.toFixed(1)} hours of daylight left — spend them awake.`;
+}
+
+let ltLiveInterval = null;
+function renderLtLiveCounters(birthdate, lifeExp){
+  const daysEl = document.getElementById('liveDays');
+  if(!daysEl) return;
+  const birth = new Date(birthdate + 'T00:00:00');
+  const end = new Date(birth.getTime() + lifeExp * 365.25 * 86400000);
+  const update = ()=>{
+    const now = Date.now();
+    const msLived = now - birth.getTime();
+    const daysLived = Math.floor(msLived / 86400000);
+    const heartbeats = (msLived/60000) * 72; // ~72 bpm
+    const secondsLeft = Math.max(0, Math.floor((end.getTime() - now)/1000));
+    daysEl.textContent = daysLived.toLocaleString();
+    document.getElementById('liveHeartbeats').textContent = (heartbeats/1e9).toFixed(3) + 'B';
+    document.getElementById('liveSecondsLeft').textContent = secondsLeft.toLocaleString();
+  };
+  update();
+  if(ltLiveInterval) clearInterval(ltLiveInterval);
+  ltLiveInterval = setInterval(update, 1000);
+}
+
+function renderLtParents(s){
+  const card = document.getElementById('ltParentsCard');
+  if(!card) return;
+  if(!s.parentVisitsPerYear || !s.parentYearsLeft){ card.style.display = 'none'; return; }
+  card.style.display = '';
+  const visitsLeft = Math.round(s.parentVisitsPerYear * s.parentYearsLeft);
+  document.getElementById('ltParentsBig').textContent = visitsLeft.toLocaleString();
+  document.getElementById('ltParentsLine').textContent =
+    `If you see your parents about ${s.parentVisitsPerYear}× a year and have ~${s.parentYearsLeft} years left with them, that's roughly ${visitsLeft} more times. Not ${visitsLeft.toLocaleString()} someday-visits. ${visitsLeft}. You could probably picture most of them.`;
 }
 
 function renderTimeBudget(hoursPerDay, yearsLeft){
@@ -1519,6 +1667,10 @@ function renderLifetime(){
 
   const yearsLeft = Math.max(0, lifeExp - age);
 
+  renderLtHeadline(age, lifeExp, yearsLeft);
+  renderLtClock(age, lifeExp);
+  renderLtLiveCounters(s.birthdate, lifeExp);
+  renderLtParents(s);
   renderLifeWeeksGrid(age, lifeExp);
   renderLifeWeeksBands(s, age, kids, homeLeaveAge);
   renderKidsCountdown(kids, homeLeaveAge);
@@ -1823,7 +1975,6 @@ function renderTracker(){
   computeStats();
   renderChart();
   renderHistory();
-  renderHealthCheckin();
   renderBreakdown();
 }
 
@@ -2013,9 +2164,10 @@ wireHealthSlider('hsStress', 'stress');
 wireHealthSlider('hsSleep', 'sleep');
 wireHealthSlider('hsWorkouts', 'workouts');
 
-/* ============ DAILY / WEEKLY CHECKLIST ============ */
+/* ============ CHECKLISTS (daily / weekly / health) ============ */
 const CL_DAILY_ITEMS_KEY = 'checklist-daily-items';
 const CL_WEEKLY_ITEMS_KEY = 'checklist-weekly-items';
+const CL_HEALTH_ITEMS_KEY = 'checklist-health-items';
 
 // Starter items. Text can contain {name} {partner} {kids} placeholders, which
 // are resolved live from Settings at render time — so changing a name in
@@ -2034,6 +2186,23 @@ const DEFAULT_WEEKLY_ITEMS = [
   {id:'w3', text:'Real quality time with {partner} — not logistics'},
   {id:'w4', text:'Reflected on what \'enough\' looks like this week'},
 ];
+const DEFAULT_HEALTH_ITEMS = [
+  {id:'h1', text:'Workout or training session'},
+  {id:'h2', text:'Hit my protein / nutrition target'},
+  {id:'h3', text:'8+ glasses of water'},
+  {id:'h4', text:'7+ hours of sleep'},
+  {id:'h5', text:'Got outside / hit my step goal'},
+];
+
+// One config per checklist so the same engine drives all three.
+const CL_CONFIG = {
+  daily:  { itemsKey:CL_DAILY_ITEMS_KEY,  defaults:DEFAULT_DAILY_ITEMS,  cadence:'daily',  idPrefix:'d',
+            listId:'dailyList',  fillId:'dailyProgressFill',  labelId:'dailyProgressLabel',  addId:'dailyAddInput',  reportId:'dailyReport',  historyId:'dailyHistory' },
+  weekly: { itemsKey:CL_WEEKLY_ITEMS_KEY, defaults:DEFAULT_WEEKLY_ITEMS, cadence:'weekly', idPrefix:'w',
+            listId:'weeklyList', fillId:'weeklyProgressFill', labelId:'weeklyProgressLabel', addId:'weeklyAddInput', reportId:'weeklyReport', historyId:'weeklyHistory' },
+  health: { itemsKey:CL_HEALTH_ITEMS_KEY, defaults:DEFAULT_HEALTH_ITEMS, cadence:'daily',  idPrefix:'h',
+            listId:'healthList', fillId:'healthProgressFill', labelId:'healthProgressLabel', addId:'healthAddInput', reportId:'healthReport', historyId:'healthHistory' },
+};
 
 // Resolve {name}/{partner}/{kids} against current settings for display.
 function resolveItemText(text){
@@ -2047,19 +2216,17 @@ function resolveItemText(text){
 }
 
 function getChecklistItems(period){
-  const key = period === 'daily' ? CL_DAILY_ITEMS_KEY : CL_WEEKLY_ITEMS_KEY;
-  const defaults = period === 'daily' ? DEFAULT_DAILY_ITEMS : DEFAULT_WEEKLY_ITEMS;
-  let stored = cloudGet(key, null);
+  const cfg = CL_CONFIG[period];
+  let stored = cloudGet(cfg.itemsKey, null);
   if(!stored){
     // Seed a fresh copy of the defaults. No auto re-adding later — so deletes stick.
-    stored = JSON.parse(JSON.stringify(defaults));
-    cloudSet(key, stored);
+    stored = JSON.parse(JSON.stringify(cfg.defaults));
+    cloudSet(cfg.itemsKey, stored);
   }
   return stored;
 }
 function saveChecklistItems(period, items){
-  const key = period === 'daily' ? CL_DAILY_ITEMS_KEY : CL_WEEKLY_ITEMS_KEY;
-  cloudSet(key, items);
+  cloudSet(CL_CONFIG[period].itemsKey, items);
 }
 
 function getDateKey(){
@@ -2075,7 +2242,9 @@ function getWeekKey(){
 }
 
 function getDoneIds(period){
-  const key = period === 'daily' ? `checklist-daily-done-${getDateKey()}` : `checklist-weekly-done-${getWeekKey()}`;
+  const cfg = CL_CONFIG[period];
+  const suffix = cfg.cadence === 'weekly' ? getWeekKey() : getDateKey();
+  const key = `checklist-${period}-done-${suffix}`;
   return { key, done: cloudGet(key, []) };
 }
 function toggleDone(period, id){
@@ -2086,11 +2255,11 @@ function toggleDone(period, id){
   renderChecklist();
 }
 function addItem(period){
-  const inputEl = document.getElementById(period === 'daily' ? 'dailyAddInput' : 'weeklyAddInput');
+  const inputEl = document.getElementById(CL_CONFIG[period].addId);
   const text = inputEl.value.trim();
   if(!text) return;
   const items = getChecklistItems(period);
-  items.push({ id: (period==='daily'?'d':'w') + Date.now(), text });
+  items.push({ id: CL_CONFIG[period].idPrefix + Date.now(), text });
   saveChecklistItems(period, items);
   inputEl.value = '';
   renderChecklist();
@@ -2117,11 +2286,13 @@ function editItem(period, id){
 }
 
 function renderChecklistColumn(period){
+  const cfg = CL_CONFIG[period];
   const items = getChecklistItems(period);
   const { done } = getDoneIds(period);
-  const listEl = document.getElementById(period === 'daily' ? 'dailyList' : 'weeklyList');
-  const fillEl = document.getElementById(period === 'daily' ? 'dailyProgressFill' : 'weeklyProgressFill');
-  const labelEl = document.getElementById(period === 'daily' ? 'dailyProgressLabel' : 'weeklyProgressLabel');
+  const listEl = document.getElementById(cfg.listId);
+  const fillEl = document.getElementById(cfg.fillId);
+  const labelEl = document.getElementById(cfg.labelId);
+  if(!listEl || !fillEl || !labelEl) return;
 
   if(items.length === 0){
     listEl.innerHTML = '<div class="empty">No items yet. Add one below.</div>';
@@ -2150,18 +2321,19 @@ function renderChecklistColumn(period){
 }
 
 function getPeriodDoneKey(period, offsetsAgo){
-  if(period === 'daily'){
-    const d = daysAgo(offsetsAgo);
-    return `checklist-daily-done-${d.toISOString().slice(0,10)}`;
+  const cfg = CL_CONFIG[period];
+  if(cfg.cadence === 'weekly'){
+    return `checklist-${period}-done-${getWeekKeyOffset(offsetsAgo)}`;
   }
-  return `checklist-weekly-done-${getWeekKeyOffset(offsetsAgo)}`;
+  const d = daysAgo(offsetsAgo);
+  return `checklist-${period}-done-${d.toISOString().slice(0,10)}`;
 }
 
 function renderChecklistReport(period){
-  const reportEl = document.getElementById(period === 'daily' ? 'dailyReport' : 'weeklyReport');
+  const reportEl = document.getElementById(CL_CONFIG[period].reportId);
   if(!reportEl) return;
   const items = getChecklistItems(period);
-  const noun = period === 'daily' ? 'Yesterday' : 'Last week';
+  const noun = CL_CONFIG[period].cadence === 'weekly' ? 'Last week' : 'Yesterday';
   if(items.length === 0){ reportEl.textContent = ''; reportEl.className = 'cl-report'; return; }
 
   const prevDone = cloudGet(getPeriodDoneKey(period, 1), []);
@@ -2178,7 +2350,7 @@ function renderChecklistReport(period){
 }
 
 function renderChecklistHistory(period){
-  const histEl = document.getElementById(period === 'daily' ? 'dailyHistory' : 'weeklyHistory');
+  const histEl = document.getElementById(CL_CONFIG[period].historyId);
   if(!histEl) return;
   const items = getChecklistItems(period);
 
@@ -2215,52 +2387,38 @@ function getWeekKeyOffset(weeksAgo){
   const weekNo = 1 + Math.round(((d - week1) / 86400000 - 3 + ((week1.getDay()+6)%7)) / 7);
   return `${d.getFullYear()}-W${String(weekNo).padStart(2,'0')}`;
 }
-function isDayComplete(items, daysAgoN){
-  const d = daysAgo(daysAgoN);
-  const key = `checklist-daily-done-${d.toISOString().slice(0,10)}`;
-  const done = cloudGet(key, []);
-  return items.every(it => done.includes(it.id));
+function isPeriodComplete(period, items, offsetsAgo){
+  const done = cloudGet(getPeriodDoneKey(period, offsetsAgo), []);
+  return items.length > 0 && items.every(it => done.includes(it.id));
 }
-function isWeekComplete(items, weeksAgoN){
-  const key = `checklist-weekly-done-${getWeekKeyOffset(weeksAgoN)}`;
-  const done = cloudGet(key, []);
-  return items.every(it => done.includes(it.id));
-}
-function computeDailyStreak(){
-  const items = getChecklistItems('daily');
+function computeStreak(period){
+  const items = getChecklistItems(period);
   if(items.length === 0) return 0;
-  const start = isDayComplete(items, 0) ? 0 : 1; // don't zero out a streak just because today isn't done yet
+  const start = isPeriodComplete(period, items, 0) ? 0 : 1; // grace for today/this week not done yet
+  const max = CL_CONFIG[period].cadence === 'weekly' ? 104 : 365;
   let streak = 0;
-  for(let i = start; i < start + 365; i++){
-    if(isDayComplete(items, i)) streak++; else break;
+  for(let i = start; i < start + max; i++){
+    if(isPeriodComplete(period, items, i)) streak++; else break;
   }
   return streak;
 }
-function computeWeeklyStreak(){
-  const items = getChecklistItems('weekly');
-  if(items.length === 0) return 0;
-  const start = isWeekComplete(items, 0) ? 0 : 1;
-  let streak = 0;
-  for(let i = start; i < start + 104; i++){
-    if(isWeekComplete(items, i)) streak++; else break;
-  }
-  return streak;
-}
+function computeDailyStreak(){ return computeStreak('daily'); }
 function streakBadgeClass(n){
   if(n >= 3) return 'high';
   if(n >= 1) return 'mid';
   return 'low';
 }
+function setStreakBadge(badgeId, period, unit){
+  const badge = document.getElementById(badgeId);
+  if(!badge) return;
+  const n = computeStreak(period);
+  badge.textContent = `${n} ${unit} streak`;
+  badge.className = 'streak-badge ' + streakBadgeClass(n);
+}
 function renderStreaks(){
-  const dailyStreak = computeDailyStreak();
-  const dailyBadge = document.getElementById('dailyStreakBadge');
-  dailyBadge.textContent = `${dailyStreak} day streak`;
-  dailyBadge.className = 'streak-badge ' + streakBadgeClass(dailyStreak);
-
-  const weeklyStreak = computeWeeklyStreak();
-  const weeklyBadge = document.getElementById('weeklyStreakBadge');
-  weeklyBadge.textContent = `${weeklyStreak} week streak`;
-  weeklyBadge.className = 'streak-badge ' + streakBadgeClass(weeklyStreak);
+  setStreakBadge('dailyStreakBadge', 'daily', 'day');
+  setStreakBadge('weeklyStreakBadge', 'weekly', 'week');
+  setStreakBadge('healthStreakBadge', 'health', 'day');
 }
 
 /* ============ WEIGHT TRACKER ============ */
@@ -2362,8 +2520,14 @@ function renderChecklist(){
   renderChecklistColumn('daily');
   renderChecklistColumn('weekly');
   renderStreaks();
-  renderWeight();
   renderWeeklyReview();
+}
+
+function renderHealth(){
+  renderHealthCheckin();
+  renderWeight();
+  renderChecklistColumn('health');
+  renderStreaks();
 }
 
 /* ============ WEEKLY REVIEW ============ */
@@ -2704,6 +2868,7 @@ function refreshAll(){
   if(activeId === 'view-home') renderDashboard();
   if(activeId === 'view-tracker') renderTracker();
   if(activeId === 'view-checklist') renderChecklist();
+  if(activeId === 'view-health') renderHealth();
   if(activeId === 'view-lifetime') renderLifetime();
   if(activeId === 'view-vacations') renderVacations();
   if(activeId === 'view-settings') renderSettingsForm();
