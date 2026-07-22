@@ -295,11 +295,16 @@
   }
   .check-item label{ margin:0; font-weight:500; font-size:0.9rem; cursor:pointer; line-height:1.4; flex:1; }
   .check-item.done label{ color:var(--muted2); text-decoration:line-through; }
-  .check-item .del-btn{
+  .check-item .del-btn, .check-item .edit-btn{
     background:none; border:none; color:var(--muted2); cursor:pointer; font-size:1rem; padding:2px 6px;
     opacity:0; transition:.15s;
   }
-  .check-item:hover .del-btn{ opacity:1; }
+  .check-item:hover .del-btn, .check-item:hover .edit-btn{ opacity:1; }
+  .check-item .edit-btn:hover{ color:var(--blue); }
+  .check-item .del-btn:hover{ color:var(--red); }
+  @media (max-width:768px){
+    .check-item .del-btn, .check-item .edit-btn{ opacity:0.55; }
+  }
   .add-row{ display:flex; gap:8px; margin-top:16px; }
   .add-row input{ flex:1; }
   .add-row button{
@@ -1017,17 +1022,21 @@
 
     <div class="card">
       <h2>⚖️ Weight Progress</h2>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
         <div>
-          <label style="margin-top:0;">Starting weight (lbs)</label>
-          <input type="number" id="weightStartInput" placeholder="e.g. 207" inputmode="decimal">
+          <label style="margin-top:0;">Starting (lbs)</label>
+          <input type="number" id="weightStartInput" placeholder="e.g. 190" inputmode="decimal">
         </div>
         <div>
-          <label style="margin-top:0;">Current weight (lbs)</label>
-          <input type="number" id="weightInput" placeholder="e.g. 195" inputmode="decimal">
+          <label style="margin-top:0;">Current (lbs)</label>
+          <input type="number" id="weightInput" placeholder="e.g. 183" inputmode="decimal">
+        </div>
+        <div>
+          <label style="margin-top:0;">Goal (lbs)</label>
+          <input type="number" id="weightGoalInput" placeholder="e.g. 175" inputmode="decimal">
         </div>
       </div>
-      <div class="weight-goal-text">Goal: lose 13 lbs from your starting weight — high protein, lower carb, keep moving</div>
+      <div class="weight-goal-text" id="weightGoalText">Set your starting, current, and goal weight to track progress toward your own target.</div>
       <div class="progress-bar" style="margin-top:14px;"><div class="progress-bar-fill" id="weightProgressFill" style="width:0%; background:linear-gradient(90deg, var(--green), var(--teal));"></div></div>
       <div class="progress-label" id="weightProgressLabel">Enter your starting and current weight to see progress</div>
       <div class="stats" id="weightStatsGrid" style="display:none; margin-top:14px;">
@@ -1106,28 +1115,59 @@
 
     <div class="card">
       <h2>👤 About You</h2>
-      <p class="settings-help">This is the only place you need to fill in. Everything in the app — your dashboard, the lifetime numbers, the kids' countdowns — is built from what you enter here. Nothing leaves your device.</p>
+      <p class="settings-help">This is the only place you need to fill in. Everything in the app — your dashboard, checklist, lifetime numbers, weight goal — is built from what you enter here. Nothing leaves your device.</p>
       <label style="margin-top:0;">Your name</label>
       <input type="text" id="setName" placeholder="e.g. Alex Rivera">
       <label>Your birthday</label>
       <input type="date" id="setBirthdate">
       <label>Life expectancy (years) — the honest planning number</label>
       <input type="number" id="setLifeExp" placeholder="82" inputmode="numeric">
-      <label>Partner's name (optional)</label>
+      <label>What matters most to you right now (optional)</label>
+      <input type="text" id="setValues" placeholder="e.g. presence, health, freedom, my family">
+    </div>
+
+    <div class="card">
+      <h2>💑 Your Partner</h2>
+      <p class="settings-help">Used for the checklist, gratitude tracker, and the "1:1 time left" lifetime number.</p>
+      <label style="margin-top:0;">Partner's name (optional)</label>
       <input type="text" id="setPartner" placeholder="e.g. Sam">
-      <label>Financial-freedom target age (optional)</label>
-      <input type="number" id="setFreedomAge" placeholder="e.g. 50" inputmode="numeric">
-      <label>What that freedom milestone means to you (optional)</label>
-      <input type="text" id="setFreedomLabel" placeholder="e.g. the boat, the sabbatical, the choice to say no">
+      <label>Partner's birthday (optional)</label>
+      <input type="date" id="setPartnerBirthdate">
     </div>
 
     <div class="card">
       <h2>👶 Your Kids</h2>
-      <p class="settings-help">Add each child with their birthday. The app calculates their live ages, how much of their childhood-at-home is left, and the weekends remaining before they turn 18. Leave empty if not applicable.</p>
+      <p class="settings-help">Add each child with their birthday. The app calculates their live ages, how much of their childhood-at-home is left, and the weekends remaining before they leave. Their names also appear in your checklist. Leave empty if not applicable.</p>
       <div id="kidsEditor"></div>
       <button class="ghost" id="addKidBtn" style="margin-top:12px;">+ Add a child</button>
       <label style="margin-top:18px;">Age kids leave home (for the countdowns)</label>
       <input type="number" id="setHomeLeaveAge" placeholder="18" inputmode="numeric">
+    </div>
+
+    <div class="card">
+      <h2>⚖️ Weight Goal</h2>
+      <p class="settings-help">Sets up the weight tracker so it measures against your own goal — not a preset. Optional; you can also set it later in the Checklist tab.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div>
+          <label style="margin-top:0;">Starting weight (lbs)</label>
+          <input type="number" id="setStartWeight" placeholder="e.g. 190" inputmode="decimal">
+        </div>
+        <div>
+          <label style="margin-top:0;">Goal weight (lbs)</label>
+          <input type="number" id="setGoalWeight" placeholder="e.g. 175" inputmode="decimal">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💰 Money &amp; Freedom</h2>
+      <p class="settings-help">Drives the freedom milestone and the compound calculator framing.</p>
+      <label style="margin-top:0;">Financial-freedom target age (optional)</label>
+      <input type="number" id="setFreedomAge" placeholder="e.g. 50" inputmode="numeric">
+      <label>What that freedom milestone means to you (optional)</label>
+      <input type="text" id="setFreedomLabel" placeholder="e.g. the boat, the sabbatical, the choice to say no">
+      <label>Monthly contribution you're aiming for (optional)</label>
+      <input type="number" id="setMonthlyContribution" placeholder="e.g. 2000" inputmode="numeric">
     </div>
 
     <div class="card">
@@ -1165,10 +1205,14 @@ function escapeHtml(s){
 /* ============ SETTINGS (the one place a person personalizes everything) ============ */
 const SETTINGS_KEY = 'user-settings';
 
+const SETTINGS_DEFAULTS = {
+  name:'', birthdate:'', lifeExp:82, partner:'', partnerBirthdate:'', values:'',
+  freedomAge:null, freedomLabel:'', monthlyContribution:null, homeLeaveAge:18,
+  startWeight:null, goalWeight:null, kids:[]
+};
 function getSettings(){
   const s = cloudGet(SETTINGS_KEY, null);
-  if(!s) return { name:'', birthdate:'', lifeExp:82, partner:'', freedomAge:null, freedomLabel:'', homeLeaveAge:18, kids:[] };
-  return Object.assign({ name:'', birthdate:'', lifeExp:82, partner:'', freedomAge:null, freedomLabel:'', homeLeaveAge:18, kids:[] }, s);
+  return Object.assign({}, SETTINGS_DEFAULTS, s || {});
 }
 function saveSettings(s){ cloudSet(SETTINGS_KEY, s); }
 function settingsComplete(){
@@ -1204,53 +1248,47 @@ function renderSettingsForm(){
   set('setBirthdate', s.birthdate);
   set('setLifeExp', s.lifeExp);
   set('setPartner', s.partner);
+  set('setPartnerBirthdate', s.partnerBirthdate);
+  set('setValues', s.values);
   set('setFreedomAge', s.freedomAge);
   set('setFreedomLabel', s.freedomLabel);
+  set('setMonthlyContribution', s.monthlyContribution);
   set('setHomeLeaveAge', s.homeLeaveAge);
+  set('setStartWeight', s.startWeight);
+  set('setGoalWeight', s.goalWeight);
   kidsDraft = (s.kids || []).map(k => ({ name:k.name, birthdate:k.birthdate }));
   renderKidsEditor();
 }
 
-function applyChecklistPersonalization(s){
-  // Only personalizes the starter items, and only if the user hasn't customized them yet.
-  const existingDaily = cloudGet(CL_DAILY_ITEMS_KEY, null);
-  if(!existingDaily){
-    const kidNames = (s.kids||[]).map(k=>k.name).filter(Boolean);
-    const famLabel = kidNames.length ? kidNames.join(' & ') : 'family';
-    const partnerLabel = s.partner ? s.partner : 'my partner';
-    const daily = JSON.parse(JSON.stringify(DEFAULT_DAILY_ITEMS));
-    daily[1].text = `Present with ${famLabel} — phone away`;
-    daily[2].text = `Checked in with ${partnerLabel}`;
-    cloudSet(CL_DAILY_ITEMS_KEY, daily);
-  }
-  const existingWeekly = cloudGet(CL_WEEKLY_ITEMS_KEY, null);
-  if(!existingWeekly && s.partner){
-    const weekly = JSON.parse(JSON.stringify(DEFAULT_WEEKLY_ITEMS));
-    weekly[2].text = `Real quality time with ${s.partner} — not logistics`;
-    cloudSet(CL_WEEKLY_ITEMS_KEY, weekly);
-  }
-}
-
 function saveSettingsFromForm(){
   const num = (id)=>{ const v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : null; };
+  const val = (id)=>{ const el = document.getElementById(id); return el ? el.value.trim() : ''; };
   const s = {
-    name: document.getElementById('setName').value.trim(),
-    birthdate: document.getElementById('setBirthdate').value,
+    name: val('setName'),
+    birthdate: val('setBirthdate'),
     lifeExp: num('setLifeExp') || 82,
-    partner: document.getElementById('setPartner').value.trim(),
+    partner: val('setPartner'),
+    partnerBirthdate: val('setPartnerBirthdate'),
+    values: val('setValues'),
     freedomAge: num('setFreedomAge'),
-    freedomLabel: document.getElementById('setFreedomLabel').value.trim(),
+    freedomLabel: val('setFreedomLabel'),
+    monthlyContribution: num('setMonthlyContribution'),
     homeLeaveAge: num('setHomeLeaveAge') || 18,
+    startWeight: num('setStartWeight'),
+    goalWeight: num('setGoalWeight'),
     kids: kidsDraft.filter(k => (k.name||'').trim()).map(k => ({ name:k.name.trim(), birthdate:k.birthdate })),
   };
   saveSettings(s);
-  applyChecklistPersonalization(s);
+  // Push weight numbers into the weight tracker's own keys if provided.
+  if(s.startWeight !== null) cloudSet('weight-start', s.startWeight);
+  if(s.goalWeight !== null) cloudSet('weight-goal', s.goalWeight);
   applyPersonalization();
+  refreshAll();
   const msg = document.getElementById('settingsSavedMsg');
   if(msg){ msg.style.display = ''; setTimeout(()=>{ msg.style.display='none'; }, 2500); }
 }
 
-// Reflects settings into static bits of the UI (present-anchor, banner, milestone framing).
+// Reflects settings into static bits of the UI (present-anchor, banner, quotes, milestone).
 function applyPersonalization(){
   const s = getSettings();
   const banner = document.getElementById('setupBanner');
@@ -1261,6 +1299,9 @@ function applyPersonalization(){
     const names = (s.kids||[]).map(k=>k.name).filter(Boolean);
     fpSub.textContent = names.length ? ('With ' + names.join(' and ') + ' now') : 'With the people who matter now';
   }
+  // Personalize the gratitude "partner" chip label live.
+  const partnerChip = document.querySelector('#gratitudeChips .chip[data-val="Partner / relationship"]');
+  if(partnerChip && s.partner) partnerChip.textContent = s.partner;
   renderMilestone();
 }
 
@@ -1976,12 +2017,13 @@ wireHealthSlider('hsWorkouts', 'workouts');
 const CL_DAILY_ITEMS_KEY = 'checklist-daily-items';
 const CL_WEEKLY_ITEMS_KEY = 'checklist-weekly-items';
 
-// Generic starter items. These get lightly personalized (family names swapped in)
-// the first time settings are saved — see applyChecklistPersonalization().
+// Starter items. Text can contain {name} {partner} {kids} placeholders, which
+// are resolved live from Settings at render time — so changing a name in
+// Settings instantly updates these items. Items the user edits become literal.
 const DEFAULT_DAILY_ITEMS = [
   {id:'d1', text:'Moved my body today'},
-  {id:'d2', text:'Present with family — phone away'},
-  {id:'d3', text:'One meaningful check-in with someone I love'},
+  {id:'d2', text:'Present with {kids} — phone away'},
+  {id:'d3', text:'Checked in with {partner}'},
   {id:'d4', text:'Caught a stressed/reactive moment and paused'},
   {id:'d5', text:'Screen time under 2 hours'},
   {id:'d6', text:'Did one thing toward what actually matters'},
@@ -1989,24 +2031,28 @@ const DEFAULT_DAILY_ITEMS = [
 const DEFAULT_WEEKLY_ITEMS = [
   {id:'w1', text:'Saved / invested on plan this week'},
   {id:'w2', text:'Planned or booked an experience'},
-  {id:'w3', text:'Real quality time with my partner — not logistics'},
+  {id:'w3', text:'Real quality time with {partner} — not logistics'},
   {id:'w4', text:'Reflected on what \'enough\' looks like this week'},
 ];
+
+// Resolve {name}/{partner}/{kids} against current settings for display.
+function resolveItemText(text){
+  const s = getSettings();
+  const firstName = (s.name||'').trim().split(/\s+/)[0];
+  const kidNames = (s.kids||[]).map(k=>k.name).filter(Boolean);
+  return (text||'')
+    .replace(/\{name\}/g, firstName || 'you')
+    .replace(/\{partner\}/g, (s.partner||'').trim() || 'your partner')
+    .replace(/\{kids\}/g, kidNames.length ? kidNames.join(' & ') : 'family');
+}
 
 function getChecklistItems(period){
   const key = period === 'daily' ? CL_DAILY_ITEMS_KEY : CL_WEEKLY_ITEMS_KEY;
   const defaults = period === 'daily' ? DEFAULT_DAILY_ITEMS : DEFAULT_WEEKLY_ITEMS;
   let stored = cloudGet(key, null);
   if(!stored){
-    cloudSet(key, defaults);
-    return defaults;
-  }
-  // Migrate in any new default items the user doesn't have yet (by id),
-  // without touching items they've already customized, checked, or removed.
-  const existingIds = new Set(stored.map(i=>i.id));
-  const missing = defaults.filter(d => !existingIds.has(d.id));
-  if(missing.length > 0){
-    stored = [...stored, ...missing];
+    // Seed a fresh copy of the defaults. No auto re-adding later — so deletes stick.
+    stored = JSON.parse(JSON.stringify(defaults));
     cloudSet(key, stored);
   }
   return stored;
@@ -2050,8 +2096,22 @@ function addItem(period){
   renderChecklist();
 }
 function deleteItem(period, id){
+  if(!confirm('Remove this item?')) return;
   let items = getChecklistItems(period);
   items = items.filter(i => i.id !== id);
+  saveChecklistItems(period, items);
+  renderChecklist();
+}
+function editItem(period, id){
+  const items = getChecklistItems(period);
+  const item = items.find(i => i.id === id);
+  if(!item) return;
+  const current = resolveItemText(item.text);
+  const next = prompt('Edit this item:', current);
+  if(next === null) return;
+  const trimmed = next.trim();
+  if(!trimmed) return;
+  item.text = trimmed; // becomes literal — no longer placeholder-managed
   saveChecklistItems(period, items);
   renderChecklist();
 }
@@ -2075,7 +2135,8 @@ function renderChecklistColumn(period){
     const cbId = period + '-' + item.id;
     return `<div class="check-item ${isDone ? 'done' : ''}">
       <input type="checkbox" id="${cbId}" ${isDone ? 'checked' : ''} onchange="toggleDone('${period}','${item.id}')">
-      <label for="${cbId}">${item.text}</label>
+      <label for="${cbId}">${escapeHtml(resolveItemText(item.text))}</label>
+      <button class="edit-btn" onclick="editItem('${period}','${item.id}')" title="Edit">✎</button>
       <button class="del-btn" onclick="deleteItem('${period}','${item.id}')" title="Remove">✕</button>
     </div>`;
   }).join('');
@@ -2105,7 +2166,7 @@ function renderChecklistReport(period){
 
   const prevDone = cloudGet(getPeriodDoneKey(period, 1), []);
   const doneCount = prevDone.filter(id => items.some(i=>i.id===id)).length;
-  const missed = items.filter(i => !prevDone.includes(i.id)).map(i=>i.text);
+  const missed = items.filter(i => !prevDone.includes(i.id)).map(i=>resolveItemText(i.text));
 
   if(missed.length === 0){
     reportEl.textContent = `${noun}: all ${items.length} ✓`;
@@ -2131,7 +2192,7 @@ function renderChecklistHistory(period){
       const pct = Math.round((doneCount/items.length)*100);
       heightPct = Math.max(6, pct);
       cls = pct >= 100 ? 'green' : pct >= 50 ? 'amber' : 'red';
-      const missed = items.filter(it => !doneIds.includes(it.id)).map(it=>it.text);
+      const missed = items.filter(it => !doneIds.includes(it.id)).map(it=>resolveItemText(it.text));
       tooltip = missed.length === 0 ? `All ${items.length} done` : `Missed: ${missed.join(', ')}`;
     } else if(items.length === 0){
       tooltip = 'No items';
@@ -2226,48 +2287,58 @@ function resetWeightStart(){
 function renderWeight(){
   const startInput = document.getElementById('weightStartInput');
   const input = document.getElementById('weightInput');
+  const goalInput = document.getElementById('weightGoalInput');
   const fill = document.getElementById('weightProgressFill');
   const label = document.getElementById('weightProgressLabel');
+  const goalText = document.getElementById('weightGoalText');
   if(!startInput || !input || !fill || !label) return;
 
   const current = cloudGet('weight-current', null);
   const start = cloudGet('weight-start', null);
+  const goal = cloudGet('weight-goal', null);
   const statsGrid = document.getElementById('weightStatsGrid');
   const celebration = document.getElementById('weightCelebration');
 
   if(start !== null) startInput.value = start;
   if(current !== null) input.value = current;
+  if(goal !== null && goalInput) goalInput.value = goal;
 
-  if(start === null || current === null){
+  if(goalText){
+    goalText.textContent = (start !== null && goal !== null)
+      ? `Your goal: ${start} → ${goal} lbs (${Math.abs(start-goal).toFixed(0)} lbs to ${goal < start ? 'lose' : 'gain'}).`
+      : 'Set your starting, current, and goal weight to track progress toward your own target.';
+  }
+
+  if(start === null || current === null || goal === null){
     fill.style.width = '0%';
-    label.textContent = 'Enter your starting and current weight to see progress';
+    label.textContent = 'Enter your starting, current, and goal weight to see progress';
     if(statsGrid) statsGrid.style.display = 'none';
     if(celebration) celebration.style.display = 'none';
     return;
   }
 
-  const totalToLose = 13; // midpoint of the 12-14 lb goal
-  const target = start - totalToLose;
-  const lost = start - current;
-  const remaining = Math.max(0, target - current);
-  const pct = Math.max(0, Math.min(100, Math.round((lost / totalToLose) * 100)));
+  const totalToLose = start - goal;               // signed: positive if losing
+  const lost = start - current;                   // progress in same direction
+  const remaining = Math.max(0, goal < start ? (current - goal) : (goal - current));
+  const pct = totalToLose === 0 ? 100 : Math.max(0, Math.min(100, Math.round((lost / totalToLose) * 100)));
   fill.style.width = pct + '%';
 
   if(statsGrid){
     statsGrid.style.display = '';
-    document.getElementById('weightLbsLost').textContent = lost.toFixed(1);
+    document.getElementById('weightLbsLost').textContent = Math.abs(lost).toFixed(1);
     document.getElementById('weightLbsRemaining').textContent = remaining.toFixed(1);
     document.getElementById('weightPctComplete').textContent = pct + '%';
   }
 
-  if(current <= target){
-    label.textContent = `Goal hit — down ${lost.toFixed(1)} lbs from ${start} lbs.`;
+  const reached = goal < start ? (current <= goal) : (current >= goal);
+  if(reached){
+    label.textContent = `Goal hit — ${Math.abs(lost).toFixed(1)} lbs from ${start} to ${current}.`;
     if(celebration) celebration.style.display = '';
-  } else if(lost <= 0){
-    label.textContent = `Starting point: ${start} lbs → goal ~${target.toFixed(0)} lbs`;
+  } else if((goal < start && lost <= 0) || (goal > start && lost >= 0)){
+    label.textContent = `Starting point: ${start} lbs → goal ${goal} lbs`;
     if(celebration) celebration.style.display = 'none';
   } else {
-    label.textContent = `${lost.toFixed(1)} lbs down, ${remaining.toFixed(1)} lbs to go (${pct}%)`;
+    label.textContent = `${Math.abs(lost).toFixed(1)} lbs ${goal < start ? 'down' : 'up'}, ${remaining.toFixed(1)} lbs to go (${pct}%)`;
     if(celebration) celebration.style.display = 'none';
   }
 }
@@ -2277,6 +2348,14 @@ document.getElementById('weightStartInput').addEventListener('change', (e)=>{
 document.getElementById('weightInput').addEventListener('change', (e)=>{
   saveWeightCurrent(parseFloat(e.target.value));
 });
+const weightGoalInputEl = document.getElementById('weightGoalInput');
+if(weightGoalInputEl){
+  weightGoalInputEl.addEventListener('change', (e)=>{
+    const v = parseFloat(e.target.value);
+    if(isFinite(v) && v > 0) cloudSet('weight-goal', v);
+    renderWeight();
+  });
+}
 document.getElementById('weightResetBtn').addEventListener('click', resetWeightStart);
 
 function renderChecklist(){
@@ -2569,13 +2648,12 @@ function renderDashboard(){
   const healthScoreVal = ((normEnergy+normMood+normStress+normSleep+normWorkouts)/5).toFixed(1);
 
   const weightCurrent = cloudGet('weight-current', null);
-  const weightStart = cloudGet('weight-start', null);
+  const weightGoal = cloudGet('weight-goal', null);
   let weightPillText = 'No weigh-in yet';
   if(weightCurrent !== null){
-    if(weightStart !== null){
-      const target = weightStart - 13;
-      const toGo = Math.max(0, weightCurrent - target);
-      weightPillText = `${weightCurrent} lbs · ${toGo.toFixed(0)} to go`;
+    if(weightGoal !== null){
+      const toGo = Math.abs(weightCurrent - weightGoal);
+      weightPillText = toGo < 0.5 ? `${weightCurrent} lbs · goal hit 🎉` : `${weightCurrent} lbs · ${toGo.toFixed(0)} to go`;
     } else {
       weightPillText = `${weightCurrent} lbs`;
     }
