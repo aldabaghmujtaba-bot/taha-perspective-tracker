@@ -102,6 +102,7 @@
   .tile.t4 .tile-icon{ background:linear-gradient(135deg, var(--purple), var(--pink)); }
   .tile.t5 .tile-icon{ background:linear-gradient(135deg, var(--teal), var(--green)); }
   .tile.t6 .tile-icon{ background:linear-gradient(135deg, var(--red), var(--orange)); }
+  .tile.t8 .tile-icon{ background:linear-gradient(135deg, var(--purple), var(--teal)); }
   .tile.wide{ grid-column: 1 / -1; }
   .tile h3{ margin:0 0 6px; font-size:1.05rem; font-weight:800; letter-spacing:-0.01em; }
   .tile p{ margin:0; font-size:0.85rem; color:var(--muted); line-height:1.45; }
@@ -489,6 +490,36 @@
   .tile.t4{ border-left-color:var(--purple); }
   .tile.t5{ border-left-color:var(--teal); }
   .tile.t6{ border-left-color:var(--red); }
+  .tile.t8{ border-left-color:var(--purple); }
+
+  /* ---------- Emotional Check-In ---------- */
+  .ec-intro-p{ font-size:0.92rem; color:var(--muted); line-height:1.55; margin:-4px 0 18px; }
+  .ec-recent{ margin-top:18px; font-size:0.8rem; color:var(--muted2); font-weight:600; }
+  .ec-progress{ height:6px; border-radius:6px; background:var(--border); overflow:hidden; margin-bottom:8px; }
+  .ec-progress-fill{ height:100%; border-radius:6px; background:linear-gradient(90deg, var(--purple), var(--teal)); transition:width .25s ease; }
+  .ec-step-count{ font-size:0.72rem; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--muted2); margin-bottom:14px; }
+  .ec-question{ font-size:1.15rem; font-weight:800; letter-spacing:-0.01em; line-height:1.35; margin-bottom:6px; }
+  .ec-hint{ font-size:0.82rem; color:var(--muted); margin-bottom:16px; }
+  .ec-chips{ display:flex; flex-wrap:wrap; gap:10px; }
+  .ec-chip{ padding:11px 15px; border-radius:14px; border:1px solid var(--border); background:var(--panel2);
+    font-size:0.9rem; font-weight:600; cursor:pointer; transition:.15s; user-select:none; }
+  .ec-chip:hover{ background:var(--panel2-hover); }
+  .ec-chip.active{ background:var(--purple); color:#fff; border-color:var(--purple); box-shadow:0 6px 16px -8px rgba(157,108,255,0.7); }
+  .ec-slider-val{ text-align:center; font-size:2rem; font-weight:800; color:var(--purple); margin:6px 0; }
+  .ec-slider-ends{ display:flex; justify-content:space-between; font-size:0.72rem; color:var(--muted2); font-weight:700; }
+  .ec-nav{ display:flex; justify-content:space-between; gap:12px; margin-top:22px; }
+  .ec-nav button{ flex:1; }
+  #ecTextInput{ width:100%; }
+  .ec-summary-card{ background:linear-gradient(135deg, var(--purple), var(--teal)); color:#fff; }
+  .ec-summary{ font-size:1rem; font-weight:600; line-height:1.6; color:#fff; }
+  .ec-guide-card{ border-left:4px solid var(--purple); }
+  .ec-guide-card h3{ margin:0 0 8px; font-size:1.02rem; }
+  .ec-guide-card p{ margin:0 0 8px; font-size:0.9rem; line-height:1.55; color:var(--text); }
+  .ec-guide-steps{ display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+  .ec-guide-steps div{ background:var(--panel2); border-radius:var(--radius-sm); padding:11px 13px; font-size:0.86rem; line-height:1.45; }
+  .ec-guide-steps b{ color:var(--purple); margin-right:6px; }
+  .ec-support-card{ border-left:4px solid var(--teal); background:rgba(23,201,192,0.06); }
+  .ec-support-card a{ color:var(--blue); font-weight:700; text-decoration:none; }
 
   #view-tracker .card{ border-top:3px solid var(--pink); }
   #view-calc .calc-frame-wrap{ border-top:3px solid var(--blue); }
@@ -742,6 +773,13 @@
         <div class="tile-icon">💪</div>
         <h3>Physical Health</h3>
         <p>Daily check-in, weight goal, and your own health habits — all in one place.</p>
+      </div>
+
+      <div class="tile t8" onclick="showView('view-emotion')">
+        <span class="arrow">→</span>
+        <div class="tile-icon">🧭</div>
+        <h3>Emotional Check-In</h3>
+        <p>Not sure what you're feeling? Answer a few questions and get clarity — and a way through it.</p>
       </div>
 
       <div class="tile t2" onclick="showView('view-checklist')">
@@ -1169,6 +1207,44 @@
     </div>
   </div>
 
+  <!-- ================= EMOTIONAL CHECK-IN ================= -->
+  <div class="view" id="view-emotion">
+    <div class="subnav">
+      <button class="back-btn" onclick="showView('view-home')">← Home</button>
+      <span class="subnav-title">🧭 Emotional Check-In</span>
+    </div>
+
+    <div class="card ec-intro" id="ecIntro">
+      <h2>How are you, really?</h2>
+      <p class="ec-intro-p">A few quiet questions to help you name what's going on inside — and figure out what would actually help. Takes about a minute. Nothing here leaves your device.</p>
+      <button class="primary" id="ecStartBtn">Start check-in</button>
+      <div class="ec-recent" id="ecRecent"></div>
+    </div>
+
+    <div class="card ec-flow" id="ecFlow" style="display:none;">
+      <div class="ec-progress"><div class="ec-progress-fill" id="ecProgressFill" style="width:0%;"></div></div>
+      <div class="ec-step-count" id="ecStepCount">—</div>
+      <div id="ecStepBody"></div>
+      <div class="ec-nav">
+        <button class="ghost" id="ecBackBtn">← Back</button>
+        <button class="primary" id="ecNextBtn">Next →</button>
+      </div>
+    </div>
+
+    <div id="ecResult" style="display:none;">
+      <div class="card ec-summary-card">
+        <h2>🧭 Here's what seems to be going on</h2>
+        <div class="ec-summary" id="ecSummary">—</div>
+      </div>
+      <div id="ecGuidance"></div>
+      <div class="card" style="text-align:center;">
+        <button class="primary" id="ecSaveBtn">Save this check-in</button>
+        <button class="ghost" id="ecRestartBtn" style="margin-top:10px;">Start over</button>
+        <div id="ecSavedMsg" style="display:none; margin-top:10px; color:#249a45; font-weight:700; font-size:0.84rem;">Saved ✓</div>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= VACATIONS & EXPERIENCES ================= -->
   <div class="view" id="view-vacations">
     <div class="subnav">
@@ -1295,6 +1371,7 @@ function showView(id){
   if(id === 'view-tracker') renderTracker();
   if(id === 'view-checklist') renderChecklist();
   if(id === 'view-health') renderHealth();
+  if(id === 'view-emotion') renderEmotion();
   if(id === 'view-lifetime') renderLifetime();
   if(id === 'view-vacations') renderVacations();
   if(id === 'view-settings') renderSettingsForm();
@@ -2762,6 +2839,241 @@ function renderVacations(){
   }).join('');
 }
 
+/* ============ EMOTIONAL CHECK-IN (local, settings-personalized) ============ */
+const EC_KEY = 'emotion-checkins';
+const EC_STEPS = [
+  { key:'body', type:'multi', q:"Let's start with your body. What are you noticing right now?",
+    hint:'Pick any that fit. Your body usually knows before your mind does.',
+    options:['Racing mind','Faster heartbeat','Tight chest / heaviness','Restless — can\'t settle','Slow, heavy, low energy','Tired','Calm body — nothing really'] },
+  { key:'feeling', type:'single', q:"What's the strongest feeling right now?",
+    hint:'Best guess is fine. Naming it is the point.',
+    options:['Anxious / worried','Overwhelmed','Low / sad','Irritable / angry','Restless','Numb / flat','Guilty / ashamed','Content / good','Not sure'] },
+  { key:'intensity', type:'slider', q:'How strong is it?', hint:'1 = barely there, 10 = it\'s taking over.' },
+  { key:'trigger', type:'single', q:"What's it attached to, if anything?",
+    hint:'What set it off, or what your mind keeps circling.',
+    options:['Comparing myself to someone','Money / finances','Work','Family / kids','My relationship','Health / my body','A "should" in my head','The future / uncertainty','Nothing specific','Not sure'] },
+  { key:'factfear', type:'single', q:'Is this happening right now — or is it a fear about what might happen?',
+    hint:'This one matters more than it looks.',
+    options:['It\'s happening right now','It\'s a fear about the future','A mix of both'] },
+  { key:'note', type:'text', q:'Anything you want to put into words?', hint:'Optional. Sometimes writing the sentence is the release.' },
+];
+let ecState = { step:0, answers:{ body:[], feeling:'', intensity:5, trigger:'', factfear:'', note:'' } };
+
+function ecFirstName(){ const s=getSettings(); return (s.name||'').trim().split(/\s+/)[0] || ''; }
+function ecPartner(){ const s=getSettings(); return (s.partner||'').trim(); }
+function ecKidsLabel(){ const s=getSettings(); const n=(s.kids||[]).map(k=>k.name).filter(Boolean); return n.length? n.join(' & ') : ''; }
+function ecPick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+function renderEmotion(){
+  document.getElementById('ecIntro').style.display = '';
+  document.getElementById('ecFlow').style.display = 'none';
+  document.getElementById('ecResult').style.display = 'none';
+  const recent = cloudGet(EC_KEY, []);
+  const rc = document.getElementById('ecRecent');
+  if(rc){
+    if(recent.length === 0){ rc.textContent = ''; }
+    else { const last = recent[0]; rc.textContent = `You've checked in ${recent.length} time${recent.length>1?'s':''}. Last time: ${last.feeling || '—'}${last.intensity?(' · '+last.intensity+'/10'):''}.`; }
+  }
+}
+function ecStart(){
+  ecState = { step:0, answers:{ body:[], feeling:'', intensity:5, trigger:'', factfear:'', note:'' } };
+  document.getElementById('ecIntro').style.display = 'none';
+  document.getElementById('ecResult').style.display = 'none';
+  document.getElementById('ecFlow').style.display = '';
+  renderEcStep();
+}
+function renderEcStep(){
+  const step = EC_STEPS[ecState.step];
+  const a = ecState.answers;
+  document.getElementById('ecProgressFill').style.width = ((ecState.step)/(EC_STEPS.length-1)*100).toFixed(0) + '%';
+  document.getElementById('ecStepCount').textContent = `Step ${ecState.step+1} of ${EC_STEPS.length}`;
+  let body = `<div class="ec-question">${step.q}</div><div class="ec-hint">${step.hint}</div>`;
+  if(step.type === 'multi' || step.type === 'single'){
+    body += '<div class="ec-chips">' + step.options.map(o=>{
+      const sel = step.type === 'multi' ? a[step.key].includes(o) : a[step.key] === o;
+      return `<div class="ec-chip ${sel?'active':''}" data-val="${escapeHtml(o)}">${escapeHtml(o)}</div>`;
+    }).join('') + '</div>';
+  } else if(step.type === 'slider'){
+    body += `<div class="ec-slider-val" id="ecSliderVal">${a.intensity}</div>
+      <input type="range" class="health-slider" id="ecSlider" min="1" max="10" step="1" value="${a.intensity}">
+      <div class="ec-slider-ends"><span>Barely there</span><span>Taking over</span></div>`;
+  } else if(step.type === 'text'){
+    body += `<textarea id="ecTextInput" placeholder="Just a sentence, if you want...">${escapeHtml(a.note)}</textarea>`;
+  }
+  document.getElementById('ecStepBody').innerHTML = body;
+  if(step.type === 'multi' || step.type === 'single'){
+    document.querySelectorAll('#ecStepBody .ec-chip').forEach(chip=>{
+      chip.addEventListener('click', ()=>{
+        const val = chip.getAttribute('data-val');
+        if(step.type === 'single'){
+          a[step.key] = val;
+          document.querySelectorAll('#ecStepBody .ec-chip').forEach(c=>c.classList.remove('active'));
+          chip.classList.add('active');
+        } else {
+          const idx = a[step.key].indexOf(val);
+          if(idx>=0){ a[step.key].splice(idx,1); chip.classList.remove('active'); }
+          else { a[step.key].push(val); chip.classList.add('active'); }
+        }
+      });
+    });
+  } else if(step.type === 'slider'){
+    const sl = document.getElementById('ecSlider');
+    sl.addEventListener('input', ()=>{ a.intensity = parseInt(sl.value,10); document.getElementById('ecSliderVal').textContent = sl.value; });
+  }
+  document.getElementById('ecBackBtn').style.visibility = ecState.step === 0 ? 'hidden' : 'visible';
+  document.getElementById('ecNextBtn').textContent = ecState.step === EC_STEPS.length-1 ? 'See what\'s going on →' : 'Next →';
+}
+function ecNext(){
+  const step = EC_STEPS[ecState.step];
+  if(step.type === 'text'){ ecState.answers.note = (document.getElementById('ecTextInput').value||'').trim(); }
+  if(ecState.step < EC_STEPS.length-1){ ecState.step++; renderEcStep(); }
+  else { ecShowResult(); }
+}
+function ecBack(){ if(ecState.step>0){ ecState.step--; renderEcStep(); } }
+
+// How many recent check-ins (last 7 days) shared this trigger — makes it feel "aware".
+function ecRecentTriggerCount(trigger){
+  if(!trigger || ['Nothing specific','Not sure'].includes(trigger)) return 0;
+  const since = Date.now() - 7*86400000;
+  return cloudGet(EC_KEY, []).filter(c => c.trigger === trigger && new Date(c.ts).getTime() >= since).length;
+}
+
+function ecSynthesize(a){
+  const name = ecFirstName();
+  const partner = ecPartner();
+  const kids = ecKidsLabel();
+  const bodyActivation = a.body.filter(b=>['Racing mind','Faster heartbeat','Tight chest / heaviness','Restless — can\'t settle'].includes(b)).length;
+  const positive = a.feeling === 'Content / good';
+  const highActivation = !positive && (a.intensity >= 7 || bodyActivation >= 2);
+  const lowEnergy = a.body.includes('Slow, heavy, low energy') || a.body.includes('Tired');
+  const struggling = a.intensity >= 8 && ['Overwhelmed','Low / sad','Numb / flat','Guilty / ashamed'].includes(a.feeling);
+  const you = name ? name : 'you';
+
+  const feelTxt = a.feeling && a.feeling !== 'Not sure' ? a.feeling.toLowerCase() : 'something hard to name';
+  const opener = ecPick([
+    `Okay${name?', '+name:''} — here's the read.`,
+    `Let's name it${name?', '+name:''}.`,
+    `Here's what stands out${name?', '+name:''}.`,
+  ]);
+  let summary = `${opener} You're feeling <b>${feelTxt}</b>, around <b>${a.intensity}/10</b>.`;
+  if(a.body.length && !a.body.includes('Calm body — nothing really')) summary += ` Your body's in it too — ${a.body.slice(0,3).map(b=>b.toLowerCase()).join(', ')}.`;
+  if(a.trigger && !['Nothing specific','Not sure'].includes(a.trigger)) summary += ` It's tied to <b>${a.trigger.toLowerCase()}</b>.`;
+  if(a.factfear === 'It\'s a fear about the future') summary += ` And it's a <b>fear about the future</b> — not something happening right now.`;
+  else if(a.factfear === 'A mix of both') summary += ` Some real and present, some fear about what's next.`;
+  if(a.note) summary += ` You wrote: "${escapeHtml(a.note)}" — that matters, so hold onto it.`;
+
+  const blocks = [];
+
+  // History awareness
+  const recurCount = ecRecentTriggerCount(a.trigger);
+  if(recurCount >= 2){
+    blocks.push({ type:'text', title:'🔁 A pattern worth noticing',
+      p:`This is the ${recurCount+1}${recurCount+1===2?'nd':recurCount+1===3?'rd':'th'} time "${a.trigger.toLowerCase()}" has come up for you in the last week. That's not a coincidence — it's the thing your mind keeps returning to. Worth asking what it's really protecting you from.` });
+  }
+
+  if(highActivation){
+    blocks.push({ type:'stop', title:'🛑 Your body\'s activated — start here',
+      p:'When the body is this switched on, thinking harder won\'t help — settling it will. Try this before anything else:',
+      steps:[
+        ['S','Stop. Pause whatever you\'re doing.'],
+        ['T','Take a breath. A few long, slow exhales.'],
+        ['O','Observe. Name the fear underneath, not the story on top.'],
+        ['P','Proceed. Choose the response your calmer self would pick.'],
+      ]});
+  }
+
+  if(a.trigger === 'Comparing myself to someone'){
+    blocks.push({ type:'text', title:'🌀 Comparison — the sneakiest one',
+      p:`Someone else doing better kicks up a feeling of being behind. But "behind" is a story, not a fact — their path isn't your path, and you can't see their whole picture. The feeling is fear of missing out, not evidence you're failing.` });
+  }
+  if(a.trigger === 'A "should" in my head'){
+    blocks.push({ type:'text', title:'💭 "Should" is fear in disguise',
+      p:`When "should" shows up, you\'ve usually left the present and started measuring yourself against an imaginary standard. Notice it, drop the word, and come back to what\'s actually in front of you right now.` });
+  }
+  if(a.trigger === 'Money / finances'){
+    blocks.push({ type:'text', title:'📈 Money worry, checked',
+      p:`Financial fear loves worst-case stories. Zoom out: is there a real, specific problem to solve today — or is this anxiety about a "what if" that hasn\'t happened? If it\'s the first, name one small step. If it\'s the second, it\'s the fear tax, not a fact.` });
+  }
+  if(a.trigger === 'My relationship'){
+    const who = partner ? partner : 'your partner';
+    blocks.push({ type:'text', title:'💑 Back to the person',
+      p:`Don\'t let this sit and turn into a story you tell yourself. The move is a real, kind conversation with ${who}, not more thinking. What\'s the one honest thing you could say that would let a little pressure out?` });
+  }
+  if(a.trigger === 'Family / kids'){
+    const who = kids ? kids : 'them';
+    blocks.push({ type:'text', title:'👨‍👩‍👧 Family',
+      p:`Guilt here usually means you care, not that you\'re failing. Presence beats perfect — ten fully-there, phone-away minutes with ${who} counts more than a whole distracted day.` });
+  }
+  if(a.trigger === 'Work'){
+    blocks.push({ type:'text', title:'💼 Work',
+      p:`Work stress expands to fill whatever space you give it. What\'s the one thing that\'s actually urgent versus just loud? Name it, do that, and let the rest wait — it usually can.` });
+  }
+  if(a.trigger === 'Health / my body'){
+    blocks.push({ type:'text', title:'💪 On your body',
+      p:`Health worry spikes and passes. One off day or bad reading isn\'t the trend. Do the next concrete, kind thing — water, a walk, sleep — instead of spiralling on the story.` });
+  }
+  if(a.factfear === 'It\'s a fear about the future' && !highActivation){
+    blocks.push({ type:'text', title:'🔮 A fear, not a fact',
+      p:`It hasn\'t happened. Your mind is time-traveling to a bad outcome and reacting as if it\'s already real. Ask gently: what\'s actually true right now, in this room, in this hour? Usually the honest answer is "I\'m okay right now."` });
+  }
+  if(lowEnergy && ['Low / sad','Numb / flat'].includes(a.feeling) && !struggling){
+    blocks.push({ type:'text', title:'🌙 Low and heavy — that\'s allowed',
+      p:`Not every day is a climb. A dip after a good stretch isn\'t a relapse — it\'s a normal fluctuation. Lower the bar for today. Rest counts. You don\'t have to fix the mood, just be gentle with it.` });
+  }
+  if(positive){
+    const vals = getSettings().values;
+    blocks.push({ type:'text', title:'🌤️ Good — so notice it',
+      p:`This is worth pausing on, not rushing past. Name one thing that\'s good right now and let it land${vals?` — especially anything tied to what matters most to you: ${escapeHtml(vals)}`:''}. These are the moments the rest is for.` });
+  }
+
+  let action;
+  if(highActivation) action = `Right now, ${you}: three slow breaths, then step outside or change rooms for two minutes. Movement discharges the charge.`;
+  else if(lowEnergy) action = `Right now, ${you}: one small kind thing — water, sunlight, or a message to someone you trust. Small is enough today.`;
+  else action = `Right now, ${you}: say one honest sentence about how you feel out loud, or write it down. Then one breath, and back into your day.`;
+  blocks.push({ type:'text', title:'✅ One small thing, right now', p:action });
+
+  if(struggling){
+    const who = partner ? partner : 'someone you trust';
+    blocks.push({ type:'support', title:'💙 This feels like a lot right now',
+      p:`An 8+ on a heavy feeling deserves to be taken seriously — you don\'t have to carry it alone or think your way out solo. Reach out to ${who}, or a counsellor if you have one. And if it ever tips into a darker place, you can call or text <b>988</b> (Suicide &amp; Crisis Lifeline in the US &amp; Canada), or your local emergency number / crisis line wherever you are. You matter.` });
+  }
+
+  return { summary, blocks };
+}
+
+function ecRenderBlocksHtml(blocks){
+  return blocks.map(b=>{
+    if(b.type === 'stop'){
+      return `<div class="card ec-guide-card"><h3>${b.title}</h3><p>${b.p}</p>
+        <div class="ec-guide-steps">${b.steps.map(s=>`<div><b>${s[0]}</b>${escapeHtml(s[1])}</div>`).join('')}</div></div>`;
+    }
+    if(b.type === 'support') return `<div class="card ec-support-card"><h3>${b.title}</h3><p>${b.p}</p></div>`;
+    return `<div class="card ec-guide-card"><h3>${b.title}</h3><p>${b.p}</p></div>`;
+  }).join('');
+}
+function ecShowResult(){
+  const { summary, blocks } = ecSynthesize(ecState.answers);
+  document.getElementById('ecFlow').style.display = 'none';
+  document.getElementById('ecResult').style.display = '';
+  document.getElementById('ecSummary').innerHTML = summary;
+  document.getElementById('ecGuidance').innerHTML = ecRenderBlocksHtml(blocks);
+  const saved = document.getElementById('ecSavedMsg'); if(saved) saved.style.display = 'none';
+}
+function ecSaveCheckin(){
+  const a = ecState.answers;
+  const list = cloudGet(EC_KEY, []);
+  list.unshift({ ts:new Date().toISOString(), feeling:a.feeling, intensity:a.intensity, body:a.body, trigger:a.trigger, factfear:a.factfear, note:a.note });
+  cloudSet(EC_KEY, list);
+  const saved = document.getElementById('ecSavedMsg'); if(saved){ saved.style.display=''; setTimeout(()=>{ saved.style.display='none'; }, 2500); }
+}
+(function wireEmotion(){
+  const s = document.getElementById('ecStartBtn'); if(s) s.addEventListener('click', ecStart);
+  const n = document.getElementById('ecNextBtn'); if(n) n.addEventListener('click', ecNext);
+  const b = document.getElementById('ecBackBtn'); if(b) b.addEventListener('click', ecBack);
+  const sv = document.getElementById('ecSaveBtn'); if(sv) sv.addEventListener('click', ecSaveCheckin);
+  const r = document.getElementById('ecRestartBtn'); if(r) r.addEventListener('click', ecStart);
+})();
+
 /* ============ HOME DASHBOARD ============ */
 const DAILY_QUOTES = [
   "The thing isn't the goal. The freedom to choose it without hesitation is.", // Sunday
@@ -2869,6 +3181,7 @@ function refreshAll(){
   if(activeId === 'view-tracker') renderTracker();
   if(activeId === 'view-checklist') renderChecklist();
   if(activeId === 'view-health') renderHealth();
+  if(activeId === 'view-emotion') renderEmotion();
   if(activeId === 'view-lifetime') renderLifetime();
   if(activeId === 'view-vacations') renderVacations();
   if(activeId === 'view-settings') renderSettingsForm();
