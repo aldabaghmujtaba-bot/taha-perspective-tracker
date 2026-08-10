@@ -731,17 +731,36 @@
   .logout-fixed{ position:fixed; top:16px; right:16px; z-index:1500; }
   @media (max-width:640px){ .logout-fixed{ top:10px; right:10px; padding:7px 12px; font-size:0.7rem; } }
 
-  /* ============ MOBILE / iOS HARDENING ============ */
+  /* ============ MOBILE / iOS HARDENING + APP SHELL ============ */
   html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   html, body{ max-width:100%; overflow-x:hidden; }
   img, video, canvas, iframe, table, pre{ max-width:100%; }
   body{ padding-left:max(20px, env(safe-area-inset-left)); padding-right:max(20px, env(safe-area-inset-right)); }
+  .tabbar{ display:none; position:fixed; left:0; right:0; bottom:0; z-index:2000;
+    background:rgba(255,255,255,0.86); backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px);
+    border-top:1px solid rgba(20,20,43,0.08); padding:8px 6px calc(8px + env(safe-area-inset-bottom)); }
+  .tabbar button{ flex:1; background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:3px;
+    font-size:0.62rem; font-weight:700; color:#9a9aa8; cursor:pointer; padding:2px; }
+  .tabbar button .ti{ font-size:1.25rem; line-height:1; }
+  .tabbar button.active{ color:var(--pink); }
   @media (max-width:640px){
-    body{ padding-top:max(20px, env(safe-area-inset-top)); padding-bottom:calc(40px + env(safe-area-inset-bottom)); letter-spacing:-0.005em; }
+    body{ padding-top:max(20px, env(safe-area-inset-top)); padding-bottom:calc(84px + env(safe-area-inset-bottom)); letter-spacing:-0.005em; }
     .wrap{ width:100%; }
     .card{ padding:18px 16px; border-radius:20px; }
-    .tile-grid{ margin-top:24px; gap:14px; }
-    h1, .home-header h1{ font-size:1.9rem; }
+    .home-header{ margin-bottom:10px; }
+    .home-header h1, h1{ font-size:1.4rem; margin:2px 0; }
+    .home-header .sub{ font-size:0.8rem; }
+    .home-header .words{ font-size:0.7rem; margin-top:6px; }
+    .settings-btn{ padding:6px 12px; font-size:0.72rem; }
+    .dash-card{ padding:14px 16px; border-radius:18px; }
+    .dash-greeting{ font-size:1.15rem; }
+    .dash-quote, .dash-streaks{ display:none; }
+    .tile-grid{ grid-template-columns:1fr 1fr !important; gap:12px; margin-top:14px; }
+    .tile{ padding:14px 12px !important; min-height:0 !important; border-radius:18px; }
+    .tile .arrow{ display:none !important; }
+    .tile p{ display:none !important; }
+    .tile .tile-icon{ width:40px; height:40px; font-size:1.15rem; margin-bottom:8px; border-radius:12px; }
+    .tile h3{ font-size:0.9rem; line-height:1.2; margin:0; }
     .lt-ahead-big{ font-size:1.3rem; }
     .lt-chapter-name{ font-size:1.35rem; }
     .lt-clock-time{ font-size:2.4rem; }
@@ -756,10 +775,12 @@
     .lw-grid-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
     .lw-band-row{ grid-template-columns:96px 1fr 44px !important; }
     button, .primary, .ghost, .seg, .chip, .back-btn{ min-height:44px; }
+    .tabbar button{ min-height:0; }
     input, textarea, select{ min-height:44px; font-size:16px; }
     .subnav-title{ font-size:1rem; }
     table{ font-size:0.8rem; }
     td.note{ max-width:120px; }
+    .tabbar{ display:flex; }
   }
   @media (max-width:380px){
     .stats, .live-num-grid, .lifetime-grid{ grid-template-columns:1fr !important; }
@@ -3364,6 +3385,24 @@ window.addEventListener('DOMContentLoaded', ()=>{
   if(appRoot) appRoot.style.display = 'block';
   if(window.onCloudDataChanged) window.onCloudDataChanged();
 });
+</script>
+
+<script>
+(function(){
+  function build(){
+    if(document.getElementById('appTabbar')) return;
+    var root=document.getElementById('appRoot')||document.body;
+    var bar=document.createElement('nav'); bar.className='tabbar'; bar.id='appTabbar';
+    var items=[['🏠','Home','view-home'],['🌤️','Life','view-lifetime'],['🧠','Mind','view-tracker'],['💪','Body','view-health'],['✅','Tasks','view-checklist']];
+    bar.innerHTML=items.map(function(i){return '<button data-v="'+i[2]+'"><span class="ti">'+i[0]+'</span>'+i[1]+'</button>';}).join('');
+    root.appendChild(bar);
+    function setActive(id){ Array.prototype.forEach.call(bar.querySelectorAll('button'),function(b){ b.classList.toggle('active', b.dataset.v===id); }); }
+    Array.prototype.forEach.call(bar.querySelectorAll('button'),function(b){ b.addEventListener('click',function(){ if(window.showView) window.showView(b.dataset.v); }); });
+    if(window.showView && !window.__navWrapped){ var orig=window.showView; window.showView=function(id){ orig(id); try{ setActive(id); }catch(e){} try{ window.scrollTo(0,0); }catch(e){} }; window.__navWrapped=true; }
+    var cur=document.querySelector('.view.active'); setActive(cur?cur.id:'view-home');
+  }
+  if(document.readyState!=='loading') build(); else document.addEventListener('DOMContentLoaded', build);
+})();
 </script>
 </body>
 </html>
