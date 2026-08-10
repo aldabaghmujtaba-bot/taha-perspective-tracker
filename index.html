@@ -780,6 +780,10 @@
     .subnav-title{ font-size:1rem; }
     table{ font-size:0.8rem; }
     td.note{ max-width:120px; }
+    /* Let grid/flex children shrink so cards never overflow the screen (fixes Physical Health etc.) */
+    .grid>*, .checklist-grid>*, .stats>*, .live-num-grid>*, .compounds-grid>*, .lifetime-grid>*, .kid-countdown-grid>*, .health-row-head>*, .health-score-row>*, .mood-history>*, .toolbar>*{ min-width:0 !important; }
+    .mood-history{ display:grid !important; grid-template-columns:repeat(7,1fr) !important; gap:2px !important; }
+    .card{ overflow-x:hidden; }
     .tabbar{ display:flex; }
   }
   @media (max-width:380px){
