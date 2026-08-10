@@ -582,9 +582,23 @@
   .live-lbl{ font-size:0.66rem; font-weight:800; letter-spacing:0.8px; text-transform:uppercase; color:var(--muted); margin-top:4px; }
   .live-note{ margin-top:14px; font-size:0.8rem; color:var(--muted); font-weight:600; text-align:center; }
 
-  .lt-parents-card{ text-align:center; background:linear-gradient(160deg, rgba(255,90,82,0.10), rgba(157,108,255,0.08)); }
-  .lt-parents-big{ font-size:2.6rem; font-weight:800; letter-spacing:-0.03em; color:var(--red); }
+  .lt-parents-card{ text-align:center; background:linear-gradient(160deg, rgba(23,201,192,0.10), rgba(43,168,90,0.08)); }
+  .lt-parents-big{ font-size:2.6rem; font-weight:800; letter-spacing:-0.03em; color:var(--teal); }
   .lt-parents-line{ font-size:0.9rem; color:var(--muted); font-weight:600; line-height:1.5; margin-top:6px; }
+
+  /* Gratitude-forward lifetime */
+  .lt-ahead-headline{ text-align:center; background:linear-gradient(135deg, var(--green), var(--teal)); color:#fff; }
+  .lt-ahead-big{ font-size:1.6rem; font-weight:800; letter-spacing:-0.02em; color:#fff; line-height:1.25; }
+  .lt-ahead-sub{ font-size:0.9rem; font-weight:600; opacity:0.92; margin-top:8px; color:#fff; }
+  .lt-ahead-track{ height:12px; border-radius:8px; background:rgba(255,255,255,0.22); overflow:hidden; margin-top:18px; }
+  .lt-ahead-fill{ height:100%; border-radius:8px; background:#fff; }
+  .lt-ahead-label{ font-size:0.78rem; font-weight:700; opacity:0.95; margin-top:8px; color:#fff; }
+  .lt-chapter-card{ text-align:center; }
+  .lt-chapter-name{ font-size:1.7rem; font-weight:800; letter-spacing:-0.02em; background:linear-gradient(135deg, var(--teal), var(--blue)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .lt-chapter-line{ font-size:0.9rem; color:var(--muted); font-weight:600; margin-top:4px; }
+  .lt-soft-note{ margin-top:14px; font-size:0.82rem; color:var(--muted); font-weight:600; text-align:center; }
+  .lt-grat-prompt{ font-size:0.95rem; font-weight:700; line-height:1.45; margin-bottom:12px; }
+  .tb-kicker-teal{ background:rgba(23,201,192,0.14); color:#0e8a83; }
 
   .kid-dots-label{ font-size:0.66rem; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; color:var(--muted); margin-top:14px; }
   .kid-dots{ display:flex; flex-wrap:wrap; gap:3px; margin-top:8px; }
@@ -716,6 +730,51 @@
   .login-hint{ margin-top:16px; font-size:0.75rem; color:var(--muted2); }
   .logout-fixed{ position:fixed; top:16px; right:16px; z-index:1500; }
   @media (max-width:640px){ .logout-fixed{ top:10px; right:10px; padding:7px 12px; font-size:0.7rem; } }
+
+  /* ============ MOBILE / iOS HARDENING ============ */
+  /* Stop any stray wide element from expanding the layout viewport (the #1 cause
+     of the whole page loading zoomed-out on iPhone). */
+  html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  html, body{ max-width:100%; overflow-x:hidden; }
+  img, video, canvas, iframe, table, pre{ max-width:100%; }
+  /* Respect the notch / home-indicator safe areas */
+  body{ padding-left:max(20px, env(safe-area-inset-left));
+        padding-right:max(20px, env(safe-area-inset-right)); }
+
+  @media (max-width:640px){
+    body{ padding-top:max(20px, env(safe-area-inset-top));
+          padding-bottom:calc(40px + env(safe-area-inset-bottom)); letter-spacing:-0.005em; }
+    .wrap{ width:100%; }
+    /* Cards & spacing get tighter on phones */
+    .card{ padding:18px 16px; border-radius:20px; }
+    .tile-grid{ margin-top:24px; gap:14px; }
+    header.home-header{ margin-bottom:4px; }
+    /* Headline type scales down so it never overflows */
+    h1, .home-header h1{ font-size:1.9rem; }
+    .lt-ahead-big{ font-size:1.3rem; }
+    .lt-chapter-name{ font-size:1.35rem; }
+    .lt-clock-time{ font-size:2.4rem; }
+    .lt-parents-big{ font-size:2.1rem; }
+    .stats{ grid-template-columns:repeat(3,1fr); gap:8px; }
+    .stat .num, .num{ font-size:1.15rem; }
+    .stat .lbl, .lbl{ font-size:0.62rem; }
+    /* Big number cards wrap instead of forcing width */
+    .lc-number{ font-size:1.4rem; overflow-wrap:anywhere; }
+    .live-num{ font-size:1.05rem; overflow-wrap:anywhere; }
+    /* Life-in-weeks: shrink squares so it fits without the sideways scroll feeling desktop-y */
+    .lw-grid{ grid-template-columns:repeat(52, 5px); grid-auto-rows:5px; gap:1.5px; min-width:0; }
+    .lw-sq{ width:5px; height:5px; }
+    .lw-grid-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    /* Comfortable tap targets */
+    button, .primary, .ghost, .seg, .chip, .back-btn{ min-height:44px; }
+    input, textarea, select{ min-height:44px; }
+    /* Keep font-size >=16px on inputs so iOS doesn't auto-zoom the field on focus */
+    input, textarea, select{ font-size:16px; }
+    .subnav-title{ font-size:1rem; }
+  }
+  @media (max-width:380px){
+    .stats{ grid-template-columns:1fr 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -756,9 +815,9 @@
     <div class="tile-grid">
       <div class="tile t4" onclick="showView('view-lifetime')">
         <span class="arrow">→</span>
-        <div class="tile-icon">⏳</div>
+        <div class="tile-icon">🌤️</div>
         <h3>Lifetime Perspective</h3>
-        <p>The numbers that actually matter — time left, not time spent.</p>
+        <p>The good stuff still ahead — and how to actually show up for it.</p>
       </div>
 
       <div class="tile t1" onclick="showView('view-tracker')">
@@ -810,82 +869,84 @@
   <div class="view" id="view-lifetime">
     <div class="subnav">
       <button class="back-btn" onclick="showView('view-home')">← Home</button>
-      <span class="subnav-title">⏳ Lifetime Perspective</span>
+      <span class="subnav-title">🌤️ Lifetime Perspective</span>
     </div>
 
     <div class="card" id="lifetimeEmpty" style="display:none; text-align:center;">
-      <h2>⏳ Add your birthday to unlock this</h2>
+      <h2>🌤️ Add your birthday to unlock this</h2>
       <p class="settings-help" style="text-align:center;">These numbers are calculated from your birthday (and your kids', if you add them). Open Settings and fill those in.</p>
       <button class="primary" onclick="showView('view-settings')" style="max-width:220px; margin:8px auto 0;">Open Settings</button>
     </div>
 
     <div id="lifetimeBody" style="display:none;">
 
-    <!-- Headline hit -->
-    <div class="card lt-headline">
-      <div class="lt-headline-big" id="ltHeadlineBig">—</div>
-      <div class="lt-headline-sub" id="ltHeadlineSub">—</div>
-      <div class="lt-lifebar-track"><div class="lt-lifebar-fill" id="ltLifeBarFill" style="width:0%;"></div></div>
-      <div class="lt-lifebar-label" id="ltLifeBarLabel">—</div>
+    <!-- Headline: years ahead -->
+    <div class="card lt-ahead-headline">
+      <div class="lt-ahead-big" id="ltAheadBig">—</div>
+      <div class="lt-ahead-sub" id="ltAheadSub">—</div>
+      <div class="lt-ahead-track"><div class="lt-ahead-fill" id="ltAheadFill" style="width:0%;"></div></div>
+      <div class="lt-ahead-label" id="ltAheadLabel">—</div>
     </div>
 
-    <!-- Life as one day -->
-    <div class="card lt-clock-card">
-      <h2>🕐 If Your Whole Life Were One Day</h2>
-      <div class="lt-clock-time" id="ltClockTime">—</div>
-      <div class="lt-clock-line" id="ltClockLine">—</div>
+    <!-- The chapter you're in -->
+    <div class="card lt-chapter-card">
+      <h2>🌤️ The Chapter You're In</h2>
+      <div class="lt-chapter-name" id="ltChapterName">—</div>
+      <div class="lt-chapter-line" id="ltChapterLine">—</div>
     </div>
 
-    <!-- Live ticking counters -->
+    <!-- Still ahead of you -->
     <div class="card">
-      <h2>⏱️ Right Now, Ticking</h2>
-      <div class="live-num-grid">
-        <div class="live-num-item"><div class="live-num" id="liveDays">—</div><div class="live-lbl">Days lived</div></div>
-        <div class="live-num-item"><div class="live-num" id="liveHeartbeats">—</div><div class="live-lbl">Heartbeats (est.)</div></div>
-        <div class="live-num-item"><div class="live-num" id="liveSecondsLeft">—</div><div class="live-lbl">Seconds remaining</div></div>
+      <h2>🌱 Still Ahead Of You</h2>
+      <div class="stats">
+        <div class="stat gra"><div class="num" id="ltSeasons">—</div><div class="lbl">Seasons to enjoy</div></div>
+        <div class="stat str"><div class="num" id="ltFullMoons">—</div><div class="lbl">Full moons ahead</div></div>
+        <div class="stat tri"><div class="num" id="ltMornings">—</div><div class="lbl">Mornings to wake to</div></div>
       </div>
-      <div class="live-note">That last number drops every second you watch it. That's the whole point.</div>
+      <div class="lt-soft-note">Not a countdown — an inventory of good things still coming. Plenty of room left to fill.</div>
     </div>
 
-    <!-- The hardest one: parents -->
-    <div class="card lt-parents-card" id="ltParentsCard" style="display:none;">
-      <h2>🧓 The Number Most People Avoid</h2>
-      <div class="lt-parents-big" id="ltParentsBig">—</div>
-      <div class="lt-parents-line" id="ltParentsLine">—</div>
+    <!-- One moment, on purpose -->
+    <div class="card">
+      <h2>🙏 One Moment, On Purpose</h2>
+      <div class="lt-grat-prompt" id="ltGratPrompt">—</div>
+      <textarea id="ltGratInput" placeholder="Just a sentence. What's good right now?"></textarea>
+      <button class="primary" id="ltGratSave" style="margin-top:12px;">Save this moment</button>
+      <div id="ltGratSaved" style="display:none; margin-top:10px; color:#249a45; font-weight:700; font-size:0.84rem; text-align:center;">Saved ✓</div>
     </div>
 
     <!-- A. Life in weeks -->
     <div class="card lw-hero">
       <h2>🗓️ Your Life in Weeks</h2>
-      <div class="lw-sub">Every square is one week of an 82-year life. 4,264 total. Each row is a year.</div>
+      <div class="lw-sub">Every square is one week of a life. Each row is a year.</div>
       <div class="lw-grid-wrap"><div class="lw-grid" id="lwGrid"></div></div>
       <div class="lw-legend">
-        <span><i class="lw-dot lived"></i> Lived</span>
-        <span><i class="lw-dot now"></i> This week</span>
-        <span><i class="lw-dot future"></i> Ahead</span>
+        <span><i class="lw-dot lived"></i> Behind you</span>
+        <span><i class="lw-dot now"></i> This week — you're here</span>
+        <span><i class="lw-dot future"></i> Still yours to live</span>
       </div>
       <div class="lw-caption" id="lwCaption">—</div>
       <div class="lw-bands" id="lwBands"></div>
     </div>
 
-    <!-- B. Kids' childhood countdown (dynamic) -->
+    <!-- B. Years ahead with the kids (dynamic) -->
     <div class="card" id="kidsCountdownCard">
-      <h2>👶 The Kids' Childhood Countdown</h2>
+      <h2>👦 The Years Ahead With Your Kids</h2>
       <div class="kid-countdown-grid" id="kidCountdownGrid"></div>
     </div>
 
-    <!-- C. Time budget reality -->
+    <!-- C. Time you could reclaim -->
     <div class="card">
-      <h2>📱 Time Budget Reality</h2>
+      <h2>📱 Time You Could Reclaim</h2>
       <label style="margin-top:0;">Daily screen time (hours)</label>
       <input type="range" id="tbSlider" min="0" max="10" step="0.5" value="3.5">
       <div class="tb-value" id="tbValue">3.5 hrs/day</div>
       <div class="stats" style="margin-top:16px;">
-        <div class="stat tri"><div class="num" id="tbDaysPerYear">—</div><div class="lbl">Days/Year Lost</div></div>
-        <div class="stat gra"><div class="num" id="tbYearsLost">—</div><div class="lbl">Years Lost (life left)</div></div>
-        <div class="stat str"><div class="num" id="tbPctWaking">—</div><div class="lbl">% Waking Life Left</div></div>
+        <div class="stat tri"><div class="num" id="tbDaysPerYear">—</div><div class="lbl">Days/Year On A Screen</div></div>
+        <div class="stat gra"><div class="num" id="tbYearsLost">—</div><div class="lbl">Years Over Your Life</div></div>
+        <div class="stat str"><div class="num" id="tbPctWaking">—</div><div class="lbl">Of Waking Hours</div></div>
       </div>
-      <div class="tb-kicker" id="tbKicker">—</div>
+      <div class="tb-kicker tb-kicker-teal" id="tbKicker">—</div>
     </div>
 
     <!-- D. What compounds -->
@@ -894,11 +955,11 @@
       <div class="compounds-grid">
         <div class="compounds-col compounds-for">
           <div class="compounds-col-title">Compounds for you</div>
-          <div class="compounds-item">📈 Portfolio at 15%</div>
+          <div class="compounds-item">📈 Savings & investing</div>
           <div class="compounds-item">🛠️ Skills</div>
           <div class="compounds-item">💪 Health habits</div>
-          <div class="compounds-item">👨‍👩‍👧‍👦 Presence with the kids</div>
-          <div class="compounds-item">💍 Marriage deposits</div>
+          <div class="compounds-item">👨‍👩‍👧‍👦 Presence with people you love</div>
+          <div class="compounds-item">💍 Small daily deposits</div>
         </div>
         <div class="compounds-col compounds-against">
           <div class="compounds-col-title">Compounds against you</div>
@@ -906,12 +967,19 @@
           <div class="compounds-item">🛍️ Lifestyle creep</div>
           <div class="compounds-item">🩺 Deferred health</div>
           <div class="compounds-item">🌀 Comparison scrolling</div>
-          <div class="compounds-item">⏳ Time away from the kids</div>
+          <div class="compounds-item">⏳ Time away from people who matter</div>
         </div>
       </div>
     </div>
 
-    <!-- E. Quick-reference stat grid (dynamic) -->
+    <!-- E. Time still ahead with parents (optional, settings-driven) -->
+    <div class="card lt-parents-card" id="ltParentsCard" style="display:none;">
+      <h2>🧓 Time Still Ahead With Your Parents</h2>
+      <div class="lt-parents-big" id="ltParentsBig">—</div>
+      <div class="lt-parents-line" id="ltParentsLine">—</div>
+    </div>
+
+    <!-- F. Quick-reference stat grid (dynamic, ahead framing) -->
     <div class="lifetime-grid" id="lifetimeStatGrid"></div>
     </div><!-- /lifetimeBody -->
   </div>
@@ -1531,7 +1599,7 @@ function renderLifeWeeksGrid(age, lifeExp){
   const weeksLeft = totalWeeks - weeksLived;
   const yearsLeft = Math.max(0, lifeExp - age);
   const caption = document.getElementById('lwCaption');
-  if(caption) caption.textContent = `${weeksLived.toLocaleString()} weeks lived · ${weeksLeft.toLocaleString()} weeks left — that's ${yearsLeft.toFixed(1)} years, ${totalWeeks.toLocaleString()} total.`;
+  if(caption) caption.textContent = `${weeksLeft.toLocaleString()} weeks still yours to live — that's ${yearsLeft.toFixed(1)} years of green squares ahead. Go fill them.`;
   const sub = document.querySelector('.lw-sub');
   if(sub) sub.textContent = `Every square is one week of a ${lifeExp}-year life. ${totalWeeks.toLocaleString()} total. Each row is a year.`;
 }
@@ -1572,11 +1640,11 @@ function renderKidsCountdown(kids, homeLeaveAge){
     const summersLeft = Math.max(0, Math.ceil(yearsAtHomeLeft));
     const birthdaysLeft = Math.max(0, Math.ceil(homeLeaveAge - k.age));
     const magicLine = magicLeft > 0
-      ? `~${magicLeft.toFixed(1)} "magic years" left — before friends become the center of ${escapeHtml(k.name)}'s world`
-      : `The magic years (0–12) have passed for ${escapeHtml(k.name)} — presence still matters, just differently now`;
+      ? `~${magicLeft.toFixed(1)} "magic years" still ahead — while you're the center of ${escapeHtml(k.name)}'s world`
+      : `The magic years (0–12) are behind you for ${escapeHtml(k.name)} — a whole new kind of relationship is still ahead`;
     const tailLine = k.age < MAGIC_YEARS_CUTOFF
-      ? `By the time ${escapeHtml(k.name)} is 12, you'll have spent ~75% of the total in-person time you'll ever spend with them.`
-      : `~75% of the total in-person time you'll ever spend with ${escapeHtml(k.name)} has likely already happened. What's left is the rare part — spend it on purpose.`;
+      ? `So much of your in-person time with ${escapeHtml(k.name)} is still ahead of you. Show up for it on purpose.`
+      : `The time left with ${escapeHtml(k.name)} at home is the rarer, more precious part — spend it on purpose.`;
     // Weekend dots — one dot per weekend left at home (capped for layout sanity)
     const dotCount = Math.min(weekendsLeft, 1040); // ~20yrs cap
     let dots = '';
@@ -1585,15 +1653,15 @@ function renderKidsCountdown(kids, homeLeaveAge){
       <div class="kid-card-name">👶 ${escapeHtml(k.name)}</div>
       <div class="kid-card-age">${k.age.toFixed(1)} years old</div>
       <div class="progress-bar"><div class="progress-bar-fill" style="width:${pct.toFixed(0)}%; background:linear-gradient(90deg, ${color}, var(--orange));"></div></div>
-      <div class="kid-card-pct">${pct.toFixed(0)}% of childhood-at-home already gone</div>
+      <div class="kid-card-pct">${(100-pct).toFixed(0)}% of childhood-at-home still ahead</div>
       <div class="kid-events">
-        <div class="kid-event"><b>${summersLeft}</b> summers left</div>
+        <div class="kid-event"><b>${summersLeft}</b> summers ahead</div>
         <div class="kid-event"><b>${birthdaysLeft}</b> birthdays at home</div>
-        <div class="kid-event"><b>${weekendsLeft.toLocaleString()}</b> weekends left</div>
+        <div class="kid-event"><b>${weekendsLeft.toLocaleString()}</b> weekends together</div>
       </div>
       <div class="kid-card-line">${magicLine}</div>
       <div class="kid-card-tail">${tailLine}</div>
-      <div class="kid-dots-label">Every weekend left with ${escapeHtml(k.name)} at home — one dot each</div>
+      <div class="kid-dots-label">Every weekend still ahead with ${escapeHtml(k.name)} at home — one dot each</div>
       <div class="kid-dots">${dots}</div>
     </div>`;
   }).join('');
@@ -1655,7 +1723,7 @@ function renderLtParents(s){
   const visitsLeft = Math.round(s.parentVisitsPerYear * s.parentYearsLeft);
   document.getElementById('ltParentsBig').textContent = visitsLeft.toLocaleString();
   document.getElementById('ltParentsLine').textContent =
-    `If you see your parents about ${s.parentVisitsPerYear}× a year and have ~${s.parentYearsLeft} years left with them, that's roughly ${visitsLeft} more times. Not ${visitsLeft.toLocaleString()} someday-visits. ${visitsLeft}. You could probably picture most of them.`;
+    `At about ${s.parentVisitsPerYear}× a year over the next ~${s.parentYearsLeft} years, that's roughly ${visitsLeft} more times together still ahead. Each one is a chance to call for no reason — make them count.`;
 }
 
 function renderTimeBudget(hoursPerDay, yearsLeft){
@@ -1672,7 +1740,7 @@ function renderTimeBudget(hoursPerDay, yearsLeft){
   document.getElementById('tbYearsLost').textContent = yearsLostTotal.toFixed(1);
   document.getElementById('tbPctWaking').textContent = pctWaking.toFixed(0) + '%';
   document.getElementById('tbKicker').textContent =
-    `At ${hoursPerDay.toFixed(1)}h/day, screen time will consume ~${yearsLostTotal.toFixed(0)} of your remaining ${yearsLeft.toFixed(0)} years.`;
+    `At ${hoursPerDay.toFixed(1)}h/day, that's ~${yearsLostTotal.toFixed(0)} of your remaining ${yearsLeft.toFixed(0)} years on a screen — cut it in half and you hand yourself back ${(yearsLostTotal/2).toFixed(1)} years of waking life.`;
 }
 const tbSliderEl = document.getElementById('tbSlider');
 if(tbSliderEl){
@@ -1690,34 +1758,34 @@ function renderLifetimeStatGrid(s, age, yearsLeft, kids, homeLeaveAge){
   if(!grid) return;
   const cards = [];
   const daysLeft = Math.round(yearsLeft * 365.25);
-  cards.push(`<div class="lifetime-card"><div class="lc-label">⏳ Years Left</div><div class="lc-number">${yearsLeft.toFixed(1)}</div><div class="lc-line">${daysLeft.toLocaleString()} days. Each one is a choice.</div></div>`);
+  cards.push(`<div class="lifetime-card"><div class="lc-label">🌅 Days Ahead</div><div class="lc-number">${daysLeft.toLocaleString()}</div><div class="lc-line">${yearsLeft.toFixed(1)} years of tomorrows. Each one a fresh page.</div></div>`);
 
   kids.forEach(k=>{
     const left = Math.max(0, homeLeaveAge - k.age);
-    cards.push(`<div class="lifetime-card"><div class="lc-label">👶 ${escapeHtml(k.name)} At Home</div><div class="lc-number">${left.toFixed(1)}</div><div class="lc-line">${left.toFixed(1)} years before they're grown.</div></div>`);
+    cards.push(`<div class="lifetime-card"><div class="lc-label">👶 ${escapeHtml(k.name)} At Home</div><div class="lc-number">${left.toFixed(1)}</div><div class="lc-line">${left.toFixed(1)} more years of them under your roof — a gift, still unfolding.</div></div>`);
   });
 
   if(kids.length){
     const youngest = kids.reduce((a,b)=> a.age < b.age ? a : b);
     const weekendsLeft = Math.round(Math.max(0, homeLeaveAge - youngest.age) * 52);
-    cards.push(`<div class="lifetime-card"><div class="lc-label">🏖️ Weekends Left (youngest at home)</div><div class="lc-number">${weekendsLeft.toLocaleString()}</div><div class="lc-line">This is the number. Make them count.</div></div>`);
+    cards.push(`<div class="lifetime-card"><div class="lc-label">🏖️ Weekends Together</div><div class="lc-number">${weekendsLeft.toLocaleString()}</div><div class="lc-line">Every one is a chance. Plenty still to come.</div></div>`);
   }
 
-  const screenDaysPerYear = (SCREEN_HOURS_PER_DAY * 365) / 24;
-  cards.push(`<div class="lifetime-card"><div class="lc-label">📱 Screen Time / Year</div><div class="lc-number">${screenDaysPerYear.toFixed(0)}</div><div class="lc-line">That's ${screenDaysPerYear.toFixed(0)} full days a year on a screen at 3.5h/day.</div></div>`);
+  const morningsAhead = Math.round(yearsLeft * 365.25);
+  cards.push(`<div class="lifetime-card"><div class="lc-label">🌅 Mornings Ahead</div><div class="lc-number">${morningsAhead.toLocaleString()}</div><div class="lc-line">That many sunrises still to wake up for. Don't sleep through them.</div></div>`);
 
   const summersLeft = Math.round(yearsLeft);
-  cards.push(`<div class="lifetime-card"><div class="lc-label">☀️ Summers Left</div><div class="lc-number">${summersLeft}</div><div class="lc-line">These are the ones. Don't defer them.</div></div>`);
+  cards.push(`<div class="lifetime-card"><div class="lc-label">☀️ Summers To Come</div><div class="lc-number">${summersLeft}</div><div class="lc-line">Warm, wide-open ones. Go have them.</div></div>`);
 
   if(s.freedomAge){
     const freedomLeft = Math.max(0, s.freedomAge - age);
-    cards.push(`<div class="lifetime-card"><div class="lc-label">🎯 Years To Freedom</div><div class="lc-number">${freedomLeft.toFixed(1)}</div><div class="lc-line">${freedomLeft <= 0 ? "You're there. The choice is yours now." : freedomLeft.toFixed(1) + ' years to the milestone.'}</div></div>`);
+    cards.push(`<div class="lifetime-card"><div class="lc-label">🎯 Years To Freedom</div><div class="lc-number">${freedomLeft.toFixed(1)}</div><div class="lc-line">${freedomLeft <= 0 ? "You're there. The choice is yours now." : freedomLeft.toFixed(1) + ' years to the milestone — and the plan\'s already working.'}</div></div>`);
   }
 
   if(s.partner && kids.length){
     const youngest = kids.reduce((a,b)=> a.age < b.age ? a : b);
     const hoursLeft = Math.round(Math.max(0, homeLeaveAge - youngest.age) * 365 * 1);
-    cards.push(`<div class="lifetime-card"><div class="lc-label">💑 ${escapeHtml(s.partner)} 1:1 Hours Left</div><div class="lc-number">${hoursLeft.toLocaleString()}</div><div class="lc-line">At ~1hr/day of real one-on-one time before the house empties.</div></div>`);
+    cards.push(`<div class="lifetime-card"><div class="lc-label">💑 Time With ${escapeHtml(s.partner)}</div><div class="lc-number">${hoursLeft.toLocaleString()}</div><div class="lc-line">Hours of real one-on-one time still ahead before the house empties. Protect them.</div></div>`);
   }
 
   grid.innerHTML = cards.join('');
@@ -1744,9 +1812,10 @@ function renderLifetime(){
 
   const yearsLeft = Math.max(0, lifeExp - age);
 
-  renderLtHeadline(age, lifeExp, yearsLeft);
-  renderLtClock(age, lifeExp);
-  renderLtLiveCounters(s.birthdate, lifeExp);
+  renderLtAheadHeadline(age, lifeExp, yearsLeft);
+  renderChapter(age);
+  renderStillAhead(yearsLeft);
+  renderGratitudePrompt(s);
   renderLtParents(s);
   renderLifeWeeksGrid(age, lifeExp);
   renderLifeWeeksBands(s, age, kids, homeLeaveAge);
@@ -1754,6 +1823,85 @@ function renderLifetime(){
   const tbSlider = document.getElementById('tbSlider');
   renderTimeBudget(tbSlider ? parseFloat(tbSlider.value) : SCREEN_HOURS_PER_DAY, yearsLeft);
   renderLifetimeStatGrid(s, age, yearsLeft, kids, homeLeaveAge);
+}
+
+/* ---- Gratitude-forward lifetime helpers ---- */
+function renderLtAheadHeadline(age, lifeExp, yearsLeft){
+  const pctAhead = Math.max(0, Math.min(100, ((lifeExp - age) / lifeExp) * 100));
+  const big = document.getElementById('ltAheadBig');
+  const sub = document.getElementById('ltAheadSub');
+  const fill = document.getElementById('ltAheadFill');
+  const label = document.getElementById('ltAheadLabel');
+  if(big) big.textContent = `You have about ${Math.round(yearsLeft)} more years ahead of you.`;
+  if(sub) sub.textContent = `That's roughly ${Math.round(yearsLeft*52).toLocaleString()} weekends and ${Math.round(yearsLeft*12).toLocaleString()} months still to live — plenty of room for the good stuff.`;
+  if(fill) fill.style.width = pctAhead.toFixed(1) + '%';
+  if(label) label.textContent = `${pctAhead.toFixed(0)}% of your life still ahead — this is the part you get to shape.`;
+}
+
+function renderChapter(age){
+  const chapters = [
+    { max:18, name:'The Becoming Years', line:"Still figuring out who you are — and that's exactly right." },
+    { max:30, name:'The Building Years', line:'Laying foundations. Keep going — it compounds.' },
+    { max:45, name:'The Full Years', line:'Career, family, energy all at once. Busy, but this is the good stuff.' },
+    { max:60, name:'The Harvest Years', line:'The work starts paying off. Room to breathe and enjoy it.' },
+    { max:75, name:'The Freedom Years', line:'Fewer obligations, more of what you actually love.' },
+    { max:200, name:'The Wisdom Years', line:'Presence over hustle. Every ordinary day is the point.' },
+  ];
+  const ch = chapters.find(c => age < c.max) || chapters[chapters.length-1];
+  const nameEl = document.getElementById('ltChapterName');
+  const lineEl = document.getElementById('ltChapterLine');
+  if(nameEl) nameEl.textContent = ch.name;
+  if(lineEl) lineEl.textContent = ch.line;
+}
+
+function renderStillAhead(yearsLeft){
+  const seasons = Math.round(yearsLeft * 4);
+  const fullMoons = Math.round(yearsLeft * 12.37);
+  const mornings = Math.round(yearsLeft * 365.25);
+  const s = document.getElementById('ltSeasons');
+  if(s) s.textContent = seasons.toLocaleString();
+  const fm = document.getElementById('ltFullMoons');
+  if(fm) fm.textContent = fullMoons.toLocaleString();
+  const m = document.getElementById('ltMornings');
+  if(m) m.textContent = mornings.toLocaleString();
+}
+
+function ltGratPromptsFor(s){
+  const kids = (s.kids || []).map(k => k.name).filter(Boolean);
+  const partner = s.partner;
+  const prompts = [
+    "One thing about today you'd miss if it were gone?",
+    "What's something your body let you do today?",
+    "One ordinary thing right now that's actually a gift?",
+    "Who would you thank if you called them right now?",
+  ];
+  if(kids[0]) prompts.push(`Something ${kids[0]} did recently that made you smile?`);
+  if(kids[1]) prompts.push(`A small moment with ${kids[1]} you want to remember?`);
+  if(partner) prompts.push(`What did ${partner} do this week that you're grateful for?`);
+  return prompts;
+}
+function renderGratitudePrompt(s){
+  const promptEl = document.getElementById('ltGratPrompt');
+  const inputEl = document.getElementById('ltGratInput');
+  if(!promptEl) return;
+  const prompts = ltGratPromptsFor(s);
+  const dayIdx = Math.floor(Date.now() / 86400000) % prompts.length;
+  promptEl.textContent = prompts[dayIdx];
+  const todayKey = 'lt-gratitude-' + new Date().toISOString().slice(0,10);
+  const existing = cloudGet(todayKey, '');
+  if(inputEl && existing && !inputEl.value) inputEl.value = existing;
+}
+const ltGratSaveBtn = document.getElementById('ltGratSave');
+if(ltGratSaveBtn){
+  ltGratSaveBtn.addEventListener('click', ()=>{
+    const inputEl = document.getElementById('ltGratInput');
+    const text = (inputEl.value || '').trim();
+    if(!text) return;
+    const todayKey = 'lt-gratitude-' + new Date().toISOString().slice(0,10);
+    cloudSet(todayKey, text);
+    const saved = document.getElementById('ltGratSaved');
+    if(saved){ saved.style.display = ''; setTimeout(()=>{ saved.style.display='none'; }, 2500); }
+  });
 }
 
 /* ============ PERSPECTIVE TRACKER ============ */

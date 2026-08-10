@@ -1,7 +1,7 @@
 {
   "name": "Perspective Tracker",
   "short_name": "Perspective",
-  "description": "Free and present. Track triggers, gratitude, health, running PBs, checklists, vacations, and F1 races.",
+  "description": "Free and present. Track triggers, gratitude, mental & physical health, checklists, and lifetime perspective.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -20,6 +20,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
