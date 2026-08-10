@@ -732,48 +732,37 @@
   @media (max-width:640px){ .logout-fixed{ top:10px; right:10px; padding:7px 12px; font-size:0.7rem; } }
 
   /* ============ MOBILE / iOS HARDENING ============ */
-  /* Stop any stray wide element from expanding the layout viewport (the #1 cause
-     of the whole page loading zoomed-out on iPhone). */
   html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   html, body{ max-width:100%; overflow-x:hidden; }
   img, video, canvas, iframe, table, pre{ max-width:100%; }
-  /* Respect the notch / home-indicator safe areas */
-  body{ padding-left:max(20px, env(safe-area-inset-left));
-        padding-right:max(20px, env(safe-area-inset-right)); }
-
+  body{ padding-left:max(20px, env(safe-area-inset-left)); padding-right:max(20px, env(safe-area-inset-right)); }
   @media (max-width:640px){
-    body{ padding-top:max(20px, env(safe-area-inset-top));
-          padding-bottom:calc(40px + env(safe-area-inset-bottom)); letter-spacing:-0.005em; }
+    body{ padding-top:max(20px, env(safe-area-inset-top)); padding-bottom:calc(40px + env(safe-area-inset-bottom)); letter-spacing:-0.005em; }
     .wrap{ width:100%; }
-    /* Cards & spacing get tighter on phones */
     .card{ padding:18px 16px; border-radius:20px; }
     .tile-grid{ margin-top:24px; gap:14px; }
-    header.home-header{ margin-bottom:4px; }
-    /* Headline type scales down so it never overflows */
     h1, .home-header h1{ font-size:1.9rem; }
     .lt-ahead-big{ font-size:1.3rem; }
     .lt-chapter-name{ font-size:1.35rem; }
     .lt-clock-time{ font-size:2.4rem; }
     .lt-parents-big{ font-size:2.1rem; }
-    .stats{ grid-template-columns:repeat(3,1fr); gap:8px; }
-    .stat .num, .num{ font-size:1.15rem; }
-    .stat .lbl, .lbl{ font-size:0.62rem; }
-    /* Big number cards wrap instead of forcing width */
-    .lc-number{ font-size:1.4rem; overflow-wrap:anywhere; }
-    .live-num{ font-size:1.05rem; overflow-wrap:anywhere; }
-    /* Life-in-weeks: shrink squares so it fits without the sideways scroll feeling desktop-y */
-    .lw-grid{ grid-template-columns:repeat(52, 5px); grid-auto-rows:5px; gap:1.5px; min-width:0; }
-    .lw-sq{ width:5px; height:5px; }
+    .grid, .checklist-grid, .compounds-grid, .kid-countdown-grid, .f1-grid, .kid-editor-row{ grid-template-columns:1fr !important; }
+    .lifetime-grid{ grid-template-columns:1fr 1fr !important; }
+    .stats, .live-num-grid{ grid-template-columns:1fr 1fr !important; }
+    [style*="grid-template-columns:1fr 1fr 1fr"]{ grid-template-columns:1fr 1fr !important; }
+    .lc-number, .live-num, .stat .num{ overflow-wrap:anywhere; }
+    .lw-grid{ grid-template-columns:repeat(52, 5px) !important; grid-auto-rows:5px !important; gap:1.5px !important; min-width:0 !important; }
+    .lw-sq{ width:5px !important; height:5px !important; }
     .lw-grid-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
-    /* Comfortable tap targets */
+    .lw-band-row{ grid-template-columns:96px 1fr 44px !important; }
     button, .primary, .ghost, .seg, .chip, .back-btn{ min-height:44px; }
-    input, textarea, select{ min-height:44px; }
-    /* Keep font-size >=16px on inputs so iOS doesn't auto-zoom the field on focus */
-    input, textarea, select{ font-size:16px; }
+    input, textarea, select{ min-height:44px; font-size:16px; }
     .subnav-title{ font-size:1rem; }
+    table{ font-size:0.8rem; }
+    td.note{ max-width:120px; }
   }
   @media (max-width:380px){
-    .stats{ grid-template-columns:1fr 1fr; }
+    .stats, .live-num-grid, .lifetime-grid{ grid-template-columns:1fr !important; }
   }
 </style>
 </head>
